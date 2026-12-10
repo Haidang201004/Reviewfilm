@@ -1,0 +1,1656 @@
+<!DOCTYPE html><html lang="vi" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineGraph 3D — Bản chạy thử tương tác hoàn chỉnh</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#4ADE80',
+        'warning': '#FBBF24',
+        'light-primary': '#00374F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#064F6E',
+        'light-on-primary-container': '#89C0E4',
+        'light-secondary': '#666000',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFE43A',
+        'light-on-secondary-container': '#6A6500',
+        'light-tertiary': '#572035',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#72364C',
+        'light-on-tertiary-container': '#F1A3BB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F8F9FC',
+        'light-surface-dim': '#D9DADD',
+        'light-surface-bright': '#F8F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3F6',
+        'light-surface-container': '#EDEEF1',
+        'light-surface-container-high': '#E7E8EB',
+        'light-surface-container-highest': '#E1E2E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#DCE3EA',
+        'light-on-surface-variant': '#41484D',
+        'light-outline': '#71787E',
+        'light-outline-variant': '#C0C7CE',
+        'light-inverse-surface': '#2E3133',
+        'light-inverse-on-surface': '#F0F1F3',
+        'light-inverse-primary': '#96CDF2',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#96CDF2',
+        'dark-on-primary': '#00344B',
+        'dark-primary-container': '#064F6E',
+        'dark-on-primary-container': '#89C0E4',
+        'dark-secondary': '#E3D92E',
+        'dark-on-secondary': '#353200',
+        'dark-secondary-container': '#C6BD00',
+        'dark-on-secondary-container': '#4F4B00',
+        'dark-tertiary': '#FFB0C9',
+        'dark-on-tertiary': '#531E32',
+        'dark-tertiary-container': '#72364C',
+        'dark-on-tertiary-container': '#F1A3BB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111416',
+        'dark-on-background': '#E1E2E5',
+        'dark-surface': '#111416',
+        'dark-surface-dim': '#111416',
+        'dark-surface-bright': '#37393C',
+        'dark-surface-container-lowest': '#0C0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#282A2D',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E1E2E5',
+        'dark-surface-variant': '#41484D',
+        'dark-on-surface-variant': '#C0C7CE',
+        'dark-outline': '#8A9298',
+        'dark-outline-variant': '#41484D',
+        'dark-inverse-surface': '#E1E2E5',
+        'dark-inverse-on-surface': '#2E3133',
+        'dark-inverse-primary': '#286484',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Black Ops One"', 'sans-serif'],
+        'headline': ['"Ubuntu"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    #graph-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #graph-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-dark-surface text-dark-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Command Bar -->
+    <header class="z-30 bg-dark-surface-container-low border-b border-dark-outline-variant px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <!-- Brand -->
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-dark-primary-container border border-dark-primary flex items-center justify-center text-dark-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-headline-md tracking-wider text-dark-on-surface leading-none" data-design-text-token="headline-md">CINEGRAPH 3D</span>
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Bản tương tác đầy đủ</span>
+        </div>
+      </div>
+
+      <!-- Unified Searchbar -->
+      <div class="relative flex-1 max-w-md min-w-[260px]">
+        <form id="global-search-form" data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" class="relative w-full">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant focus-within:border-dark-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg text-dark-primary" aria-hidden="true">search</span>
+            <input id="search-input-02" type="search" aria-label="Tìm tên phim, đạo diễn hoặc thể loại" placeholder="Gõ tên phim, đạo diễn, thể loại..." role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="search-suggestions-01" class="w-full bg-transparent border-0 p-0 text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Tìm kiếm" class="inline-flex items-center justify-center text-dark-primary hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">travel_explore</span>
+            </button>
+          </div>
+          <ul id="search-suggestions-01" role="listbox" aria-label="Gợi ý tìm kiếm" class="hidden absolute left-0 right-0 top-full mt-gutter-xs z-40 rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-xs flex-col gap-gutter-xs shadow-lg">
+          </ul>
+        </form>
+      </div>
+
+      <!-- Global Shell Actions -->
+      <nav class="flex items-center gap-gutter-sm" aria-label="Điều hướng chính">
+        <button id="btn-view-home" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-lg text-dark-secondary" aria-hidden="true">home</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Trang chủ</span>
+        </button>
+
+        <button id="btn-view-3d" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-primary-container text-dark-on-surface border border-dark-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-lg text-dark-primary" aria-hidden="true">3d_rotation</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Mạng lưới 3D</span>
+        </button>
+
+        <button id="btn-toggle-view" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+          <span id="view-toggle-icon" class="material-symbols-outlined text-body-lg text-dark-primary" aria-hidden="true">grid_view</span>
+          <span id="view-toggle-label" class="font-label text-label-md" data-design-text-token="label-md">Chế độ 2D</span>
+        </button>
+
+        <button id="btn-filter-favorites" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-lg text-dark-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+          <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md" id="fav-count-label">Yêu thích (3)</span>
+        </button>
+
+        <button id="btn-open-auth" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary hover:bg-dark-inverse-primary hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+          <span id="auth-btn-label" class="font-label text-label-md" data-design-text-token="label-md">Đăng nhập</span>
+        </button>
+
+        <button id="btn-open-register" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-primary border border-dark-primary hover:bg-dark-primary-container hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Đăng ký</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Quick Filter Bar -->
+    <div class="bg-dark-surface-container-lowest border-b border-dark-outline-variant px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex flex-wrap items-center gap-gutter-xs" id="quick-filter-chips">
+        <span class="font-label text-label-sm text-dark-on-surface-variant mr-gutter-xs" data-design-text-token="label-sm">LỌC NHANH:</span>
+
+        <button data-filter-type="all" data-filter-value="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-primary-container text-dark-on-surface border border-dark-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Tất cả mạng lưới</span>
+        </button>
+
+        <button data-filter-type="genre" data-filter-value="scifi" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Khoa học viễn tưởng</span>
+        </button>
+
+        <button data-filter-type="genre" data-filter-value="mystery" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Bí ẩn</span>
+        </button>
+
+        <button data-filter-type="genre" data-filter-value="action" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Hành động</span>
+        </button>
+
+        <button data-filter-type="genre" data-filter-value="drama" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Tâm lý</span>
+        </button>
+
+        <button data-filter-type="person" data-filter-value="nolan" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-secondary border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Đạo diễn: Christopher Nolan</span>
+        </button>
+
+        <button data-filter-type="person" data-filter-value="villeneuve" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-secondary border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Đạo diễn: Denis Villeneuve</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span id="active-focus-status" class="font-label text-label-sm text-dark-primary tabular-nums" data-design-text-token="label-sm">15 nút · 24 liên kết</span>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 bg-dark-surface-container-lowest">
+
+      <!-- Left: 3D Graph Viewport OR 2D Poster Grid -->
+      <section class="lg:col-span-8 relative min-h-[620px] flex flex-col overflow-hidden bg-dark-surface-container-lowest border-b lg:border-b-0 lg:border-r border-dark-outline-variant">
+
+        <!-- VIEW A: Interactive 3D Canvas -->
+        <div id="view-3d" class="relative flex-1 flex flex-col">
+          <canvas id="graph-canvas" class="w-full h-full flex-1 block"></canvas>
+
+          <!-- Top-Left: Interaction Hints HUD -->
+          <div class="absolute top-gutter-md left-gutter-md z-10 rounded-full bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-xs flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">touch_app</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Kéo để xoay · Cuộn để zoom · Nhấp tên phim để xem chi tiết</span>
+          </div>
+
+          <!-- Hover Tooltip -->
+          <div id="node-tooltip" class="hidden pointer-events-none absolute z-20 px-gutter-md py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant">
+            <p id="tooltip-title" class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm"></p>
+            <p id="tooltip-meta" class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm"></p>
+          </div>
+
+          <!-- Bottom-Left: Graph Node Legend -->
+          <div class="absolute bottom-gutter-md left-gutter-md z-10 rounded-lg bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-sm flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-3.5 h-3.5 rounded-full bg-dark-secondary inline-block"></span>
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Đạo diễn (Lớn)</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-3 h-3 rounded-full bg-dark-tertiary inline-block"></span>
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Thể loại (Vừa)</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-dark-primary inline-block"></span>
+              <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Phim (Theo điểm)</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-3 h-3 rounded-full border-2 border-dark-secondary inline-block"></span>
+              <span class="font-label text-label-sm text-dark-secondary" data-design-text-token="label-sm">Đã lưu yêu thích</span>
+            </div>
+          </div>
+
+          <!-- Bottom-Right: Camera Controls -->
+          <div class="absolute bottom-gutter-md right-gutter-md z-10 flex items-center gap-gutter-xs">
+            <button id="btn-zoom-in" type="button" aria-label="Phóng to mạng lưới" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add</span>
+            </button>
+            <button id="btn-zoom-out" type="button" aria-label="Thu nhỏ mạng lưới" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">remove</span>
+            </button>
+            <button id="btn-reset-camera" type="button" aria-label="Đặt lại góc nhìn 3D" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-primary border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">center_focus_strong</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW B: 2D Poster Grid Fallback (Module 7) -->
+        <div id="view-2d" class="hidden flex-1 p-gutter-lg overflow-y-auto flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Danh sách phim 2D</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Hiển thị cùng dữ liệu mạng lưới dành cho thiết bị cấu hình thấp</p>
+            </div>
+            <span id="grid-2d-count" class="font-label text-label-md text-dark-primary tabular-nums" data-design-text-token="label-md">9 phim</span>
+          </div>
+          <div id="grid-2d-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-gutter-md items-stretch"></div>
+        </div>
+
+        <!-- VIEW C: Home Screen (Trang chủ tương tác) -->
+        <div id="view-home" class="hidden flex-1 p-gutter-lg overflow-y-auto flex-col gap-gutter-lg">
+          <div class="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-secondary font-label text-label-sm text-dark-secondary">TRANG CHỦ · KHÁM PHÁ ĐIỆN ẢNH</span>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Xem mạng lưới không cần đăng nhập</span>
+            </div>
+            <h2 class="font-headline text-headline-lg text-dark-on-surface text-balance">Chọn nhanh thao tác hoặc phim để bay tới trong mạng lưới 3D</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose">
+              Mỗi phim được nối với Đạo diễn và Thể loại. Bạn có thể mở trực tiếp mạng lưới 3D, lọc theo cụm, hoặc hỏi Chatbot AI ở bảng bên phải.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button id="home-cta-3d" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-inverse-primary hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">3d_rotation</span>
+                <span>Mở mạng lưới 3D</span>
+              </button>
+              <button id="home-cta-ai" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:border-dark-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-headline-sm text-dark-secondary" aria-hidden="true">auto_awesome</span>
+                <span>Mở Chatbot AI</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-headline-md text-dark-on-surface">Tất cả phim &amp; thao tác nhanh</h3>
+              <span class="font-label text-label-sm text-dark-primary">9 phim trong mạng lưới</span>
+            </div>
+            <div id="home-movie-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-gutter-md items-stretch"></div>
+          </div>
+        </div>
+
+        <!-- VIEW D: Favorites List (Tủ phim Yêu thích) -->
+        <div id="view-favorites" class="hidden flex-1 p-gutter-lg overflow-y-auto flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Tủ phim Yêu thích</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Nhấp vào từng phim để xem chi tiết, chỉnh điểm/ghi chú hoặc bỏ yêu thích</p>
+            </div>
+            <span id="fav-view-count" class="font-label text-label-md text-dark-secondary tabular-nums" data-design-text-token="label-md">3 phim đã lưu</span>
+          </div>
+          <div id="favorites-list-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-gutter-md items-stretch"></div>
+        </div>
+
+      </section>
+
+      <!-- Right: Inspector Panel (Movie Detail / AI Chatbot Switcher) -->
+      <aside class="lg:col-span-4 bg-dark-surface-container flex flex-col justify-between">
+
+        <!-- Inspector Mode Switcher -->
+        <div class="p-gutter-md border-b border-dark-outline-variant flex items-center gap-gutter-sm">
+          <button id="tab-btn-detail" type="button" class="flex-1 py-gutter-xs px-gutter-md rounded-full bg-dark-primary-container text-dark-on-surface border border-dark-primary font-label text-label-md flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">movie</span>
+            <span data-design-text-token="label-md">Chi tiết phim</span>
+          </button>
+          <button id="tab-btn-ai" type="button" class="flex-1 py-gutter-xs px-gutter-md rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface font-label text-label-md flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-md">Chatbot AI</span>
+          </button>
+        </div>
+
+        <!-- PANEL 1: Movie Detail + Favorites -->
+        <div id="panel-detail" class="flex-1 p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto">
+          <div class="flex items-start gap-gutter-md">
+            <img id="detail-poster" src="https://lh3.googleusercontent.com/aida/ALJJyrC-2VDdVeYUkVU6SvxvTtKNukecCjsqAwhuMFw3Gsc8AzIsH44c-QiN0G56kxIgiuog8geMwympN-51DGZ29aUlCZILQ8i-e3bVCPSaT1Censu1KCAVo9nfle1KXYc12mZDyEaNX0rGJxqPl9kqqWV4HFmKvKmWIMimgcYSqPu9LuWTtz9WRgpXe0cXbiioSYBvtHsO51tg5bw4nYCtZ4eUJngWvK9eetgNl1Tzrutoei-Mk0ajjYQCgA" alt="Poster phim Inception" class="w-28 h-42 object-cover rounded-md border border-dark-outline-variant shrink-0">
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span id="detail-tmdb" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-secondary text-dark-secondary font-label text-label-md tabular-nums" data-design-text-token="label-md">
+                  TMDB 8.8
+                </span>
+                <span id="detail-year-runtime" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">2010 · 148 phút</span>
+              </div>
+
+              <h1 id="detail-title" class="font-headline text-headline-lg text-dark-on-surface text-balance" data-design-text-token="headline-lg">Inception</h1>
+
+              <button id="detail-director-btn" type="button" class="inline-flex items-center gap-gutter-xs text-left text-dark-secondary hover:underline">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+                <span id="detail-director" class="font-body text-body-md" data-design-text-token="body-md">Christopher Nolan</span>
+              </button>
+
+              <div id="detail-genres" class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-dark-tertiary-container text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Khoa học viễn tưởng</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Hành động</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="btn-watch-trailer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm text-dark-secondary" aria-hidden="true">play_circle</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Xem trailer</span>
+            </button>
+
+            <button id="btn-toggle-favorite" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary hover:bg-dark-inverse-primary hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark_added</span>
+              <span id="btn-fav-text" class="font-label text-label-lg" data-design-text-token="label-lg">Đã lưu</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">TÓM TẮT NỘI DUNG</h2>
+            <p id="detail-synopsis" class="font-body text-body-md text-dark-on-surface text-pretty max-w-prose" data-design-text-token="body-md">
+              Dom Cobb là một siêu trộm có khả năng xâm nhập vào tiềm thức của người khác thông qua giấc mơ để đánh cắp bí mật. Anh được giao một nhiệm vụ bất khả thi cuối cùng: cấy một ý niệm mới vào tâm trí mục tiêu.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">DIỄN VIÊN CHÍNH</h2>
+            <p id="detail-cast" class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Leonardo DiCaprio · Joseph Gordon-Levitt · Elliot Page · Tom Hardy · Ken Watanabe
+            </p>
+          </div>
+
+          <!-- Personal Favorite Tracking Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container-high border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Theo dõi cá nhân</h3>
+              <div class="flex items-center gap-gutter-xs" id="star-rating-group" aria-label="Chấm điểm cá nhân">
+                <button type="button" data-star="6" class="star-btn text-dark-secondary font-label text-label-md">★</button>
+                <button type="button" data-star="7" class="star-btn text-dark-secondary font-label text-label-md">★</button>
+                <button type="button" data-star="8" class="star-btn text-dark-secondary font-label text-label-md">★</button>
+                <button type="button" data-star="9" class="star-btn text-dark-secondary font-label text-label-md">★</button>
+                <button type="button" data-star="10" class="star-btn text-dark-on-surface-variant font-label text-label-md">★</button>
+                <span class="font-label text-label-sm text-dark-secondary tabular-nums ml-gutter-xs" id="personal-rating-label">9/10</span>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Trạng thái xem phim">
+              <button type="button" data-status="Muốn xem" class="status-pill py-gutter-xs px-gutter-sm rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">Muốn xem</button>
+              <button type="button" data-status="Đang xem" class="status-pill py-gutter-xs px-gutter-sm rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-sm">Đang xem</button>
+              <button type="button" data-status="Đã xem" class="status-pill py-gutter-xs px-gutter-sm rounded-full bg-dark-primary-container text-dark-on-surface border border-dark-primary font-label text-label-sm">Đã xem</button>
+            </div>
+
+            <label for="personal-note" class="sr-only">Ghi chú cá nhân về phim</label>
+            <textarea id="personal-note" rows="2" placeholder="Thêm ghi chú cảm nhận của bạn..." class="w-full rounded-md bg-dark-surface-container border border-dark-outline-variant p-gutter-sm text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-0">Cấu trúc giấc mơ lồng ghép nhiều tầng cực kỳ cuốn, nhạc nền Hans Zimmer xuất sắc.</textarea>
+          </article>
+        </div>
+
+        <!-- PANEL 2: Interactive AI Chatbot -->
+        <div id="panel-ai" class="hidden flex-1 p-gutter-lg flex flex-col justify-between gap-gutter-md overflow-y-auto">
+          <div class="flex flex-col gap-gutter-md" id="chat-messages">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-secondary" data-design-text-token="label-sm">TRỢ LÝ CINEGRAPH AI</span>
+              <article class="rounded-lg bg-dark-surface-container-high border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                <p class="font-body text-body-md text-dark-on-surface">
+                  Xin chào! Hãy hỏi mình về <strong>tên phim</strong>, <strong>đạo diễn</strong> hoặc <strong>thể loại</strong> (ví dụ: <em>&#34;Gợi ý phim của Nolan&#34;</em> hoặc <em>&#34;Phim bí ẩn&#34;</em>). Mình sẽ điều khiển mạng lưới 3D giúp bạn!
+                </p>
+                <footer class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                  <button type="button" data-ai-action="focus-movie" data-ai-target="interstellar" class="ai-command-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-primary border border-dark-primary hover:bg-dark-primary-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm text-dark-secondary" aria-hidden="true">auto_awesome</span>
+                    <span>Mở Interstellar</span>
+                  </button>
+                  <button type="button" data-ai-action="filter-person" data-ai-target="villeneuve" class="ai-command-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-primary border border-dark-outline-variant hover:border-dark-primary font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm text-dark-secondary" aria-hidden="true">flight_takeoff</span>
+                    <span>Bay tới Denis Villeneuve</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+          </div>
+
+          <form id="ai-chat-form" class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+            <input id="ai-chat-input" type="text" placeholder="Hỏi AI: &#39;Gợi ý phim của Nolan&#39;..." class="flex-1 rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-0">
+            <button type="submit" aria-label="Gửi tin nhắn cho AI" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-primary text-dark-on-primary hover:bg-dark-inverse-primary hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </div>
+
+      </aside>
+    </main>
+  </div>
+
+  <!-- Main Interface Toast -->
+  <div id="main-toast" class="hidden fixed bottom-6 right-6 z-50 rounded-full bg-dark-primary-container border border-dark-primary px-gutter-lg py-gutter-sm shadow-lg items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-body-lg text-dark-primary" aria-hidden="true">check_circle</span>
+    <span id="main-toast-text" class="font-label text-label-md text-dark-on-surface"></span>
+  </div>
+
+  <!-- MODAL 1: Trailer Preview -->
+  <div id="modal-trailer" class="hidden fixed inset-0 z-50 bg-dark-scrim/80 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="trailer-modal-title">
+    <div class="w-full max-w-2xl rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between">
+        <h2 id="trailer-modal-title" class="font-headline text-headline-md text-dark-on-surface">Trailer — Inception</h2>
+        <button id="btn-close-trailer" type="button" aria-label="Đóng trailer" class="w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-bright">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="aspect-video rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg text-center">
+        <span class="material-symbols-outlined text-display-lg text-dark-secondary" aria-hidden="true">play_circle</span>
+        <p id="trailer-desc" class="font-body text-body-md text-dark-on-surface">Đoạn giới thiệu chính thức · Full HD (Bản mô phỏng tương tác)</p>
+        <span class="font-label text-label-sm text-dark-on-surface-variant">Âm thanh Dolby Atmos · Phụ đề Tiếng Việt</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Auth (Đăng nhập / Đăng ký) -->
+  <div id="modal-auth" class="hidden fixed inset-0 z-50 bg-dark-scrim/80 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-label="Tài khoản CineGraph 3D">
+    <div class="w-full max-w-md rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between">
+        <span class="font-display text-headline-md text-dark-on-surface">CINEGRAPH 3D</span>
+        <button id="btn-close-auth" type="button" aria-label="Đóng cửa sổ tài khoản" class="w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-bright">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="modal-auth-feedback" class="hidden rounded-md px-gutter-md py-gutter-sm bg-dark-primary-container border border-dark-primary font-body text-body-sm text-dark-on-surface"></div>
+
+      <!-- Logged-in Session View -->
+      <div id="modal-auth-session" class="hidden flex-col gap-gutter-md">
+        <div class="rounded-lg bg-dark-surface-container-high border border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-dark-primary-container border border-dark-primary flex items-center justify-center text-dark-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          </div>
+          <div class="flex flex-col">
+            <span id="session-user-name" class="font-headline text-headline-sm text-dark-on-surface">Minh Anh</span>
+            <span id="session-user-email" class="font-label text-label-sm text-dark-on-surface-variant">minhanh@cinegraph.vn</span>
+          </div>
+        </div>
+        <p class="font-body text-body-sm text-dark-on-surface-variant">
+          Trạng thái yêu thích, điểm cá nhân và ghi chú của bạn được lưu tự động trên trình duyệt.
+        </p>
+        <button id="btn-logout" type="button" class="w-full py-gutter-sm rounded-full bg-dark-error-container text-dark-on-error-container border border-dark-error font-label text-label-lg hover:opacity-90">
+          Đăng xuất
+        </button>
+      </div>
+
+      <!-- Guest Login / Register View -->
+      <div id="modal-auth-guest" class="flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant">
+          <button id="modal-tab-login" type="button" class="py-gutter-xs rounded-full bg-dark-primary-container text-dark-on-surface border border-dark-primary font-label text-label-md">Đăng nhập</button>
+          <button id="modal-tab-register" type="button" class="py-gutter-xs rounded-full text-dark-on-surface-variant font-label text-label-md">Đăng ký</button>
+        </div>
+
+        <div id="modal-auth-form" class="flex flex-col gap-gutter-md">
+          <div id="modal-name-group" class="hidden flex-col gap-gutter-xs">
+            <label for="modal-auth-name" class="font-label text-label-md text-dark-on-surface">Họ và tên</label>
+            <input id="modal-auth-name" type="text" placeholder="Nguyễn Minh Anh" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-0">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="modal-auth-email" class="font-label text-label-md text-dark-on-surface">Email</label>
+            <input id="modal-auth-email" type="email" placeholder="email@cinegraph.vn" value="minhanh@cinegraph.vn" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-0">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="modal-auth-pwd" class="font-label text-label-md text-dark-on-surface">Mật khẩu</label>
+            <input id="modal-auth-pwd" type="password" placeholder="Ít nhất 6 ký tự" value="12345678" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-sm text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-0">
+          </div>
+          <button id="modal-auth-submit" type="button" class="w-full py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-inverse-primary hover:text-dark-on-surface">
+            Đăng nhập ngay
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Interactive Engine -->
+  <script data-stitch-original-script="50d1f6d361e4c745===../../images/poster_inception.jpg|||6b88335122662616===../../images/poster_interstellar.jpg|||50d1f6d361e4c745===../../images/poster_inception.jpg|||50d1f6d361e4c745===../../images/poster_inception.jpg|||50d1f6d361e4c745===../../images/poster_inception.jpg|||fb4ed6d1fd5ae310===../../images/poster_dune.jpg|||6b88335122662616===../../images/poster_interstellar.jpg|||6b88335122662616===../../images/poster_interstellar.jpg|||fb4ed6d1fd5ae310===../../images/poster_dune.jpg">
+    (function () {
+      const nodes = [
+        { id: 'nolan', label: 'Christopher Nolan', type: 'person', x: -120, y: -30, z: 20, radius: 22, color: '#E3D92E', meta: 'Đạo diễn · 5 phim kết nối' },
+        { id: 'villeneuve', label: 'Denis Villeneuve', type: 'person', x: 140, y: 40, z: -30, radius: 22, color: '#E3D92E', meta: 'Đạo diễn · 4 phim kết nối' },
+        { id: 'scifi', label: 'Khoa học viễn tưởng', type: 'genre', x: 10, y: -90, z: 50, radius: 16, color: '#FFB0C9', meta: 'Thể loại · 6 phim' },
+        { id: 'mystery', label: 'Bí ẩn', type: 'genre', x: -160, y: 95, z: -40, radius: 15, color: '#34D399', meta: 'Thể loại · 3 phim' },
+        { id: 'action', label: 'Hành động', type: 'genre', x: -40, y: 120, z: 70, radius: 15, color: '#F87171', meta: 'Thể loại · 4 phim' },
+        { id: 'drama', label: 'Tâm lý', type: 'genre', x: 160, y: -85, z: -60, radius: 14, color: '#A78BFA', meta: 'Thể loại · 4 phim' },
+        {
+          id: 'inception', label: 'Inception', type: 'movie', x: -75, y: -55, z: 65, radius: 11, color: '#96CDF2',
+          rating: 8.8, year: 2010, runtime: '148 phút', director: 'Christopher Nolan', directorId: 'nolan',
+          genres: ['Khoa học viễn tưởng', 'Hành động'], genreIds: ['scifi', 'action'],
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrC-2VDdVeYUkVU6SvxvTtKNukecCjsqAwhuMFw3Gsc8AzIsH44c-QiN0G56kxIgiuog8geMwympN-51DGZ29aUlCZILQ8i-e3bVCPSaT1Censu1KCAVo9nfle1KXYc12mZDyEaNX0rGJxqPl9kqqWV4HFmKvKmWIMimgcYSqPu9LuWTtz9WRgpXe0cXbiioSYBvtHsO51tg5bw4nYCtZ4eUJngWvK9eetgNl1Tzrutoei-Mk0ajjYQCgA',
+          cast: 'Leonardo DiCaprio · Joseph Gordon-Levitt · Elliot Page · Tom Hardy · Ken Watanabe',
+          synopsis: 'Dom Cobb là một siêu trộm có khả năng xâm nhập vào tiềm thức của người khác thông qua giấc mơ để đánh cắp bí mật. Anh được giao một nhiệm vụ bất khả thi cuối cùng: cấy một ý niệm mới vào tâm trí mục tiêu.',
+          favorite: true, status: 'Đã xem', personalRating: 9,
+          note: 'Cấu trúc giấc mơ lồng ghép nhiều tầng cực kỳ cuốn, nhạc nền Hans Zimmer xuất sắc.'
+        },
+        {
+          id: 'interstellar', label: 'Interstellar', type: 'movie', x: -30, y: -115, z: -15, radius: 11, color: '#96CDF2',
+          rating: 8.7, year: 2014, runtime: '169 phút', director: 'Christopher Nolan', directorId: 'nolan',
+          genres: ['Khoa học viễn tưởng', 'Tâm lý'], genreIds: ['scifi', 'drama'],
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCczaf50EmcUZdfXXTIuCOkjWMqsaslLhV5DcjMmwOtRjzJeOM1vSoGP2zBbVVeilNFn9ot806nlcAktLnIRD4IzZs7A5ss68XUNhd9yjVKmLAh8NMSoggTLl9mLfCz29pbJfj26Igsr7hDux2TAA7XNObDqJcX02OP1CbGV9ui06Wsjx3o5MfrRbaN9opFTK7EO8oOY23FQFkq11gwzcRvz2M0YBPeWez-AxMxZjHUSlFRC92mroohLuHl8bE',
+          cast: 'Matthew McConaughey · Anne Hathaway · Jessica Chastain · Michael Caine',
+          synopsis: 'Khi Trái Đất dần trở nên không thể sinh sống, một nhóm phi hành gia du hành qua hố sâu vũ trụ để tìm kiếm hành tinh mới cho tương lai nhân loại.',
+          favorite: true, status: 'Đã xem', personalRating: 10,
+          note: 'Hố đen Gargantua và tình phụ tử vượt không gian rất cảm động.'
+        },
+        {
+          id: 'prestige', label: 'The Prestige', type: 'movie', x: -170, y: 35, z: 25, radius: 10, color: '#96CDF2',
+          rating: 8.5, year: 2006, runtime: '130 phút', director: 'Christopher Nolan', directorId: 'nolan',
+          genres: ['Bí ẩn', 'Tâm lý'], genreIds: ['mystery', 'drama'],
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrC-2VDdVeYUkVU6SvxvTtKNukecCjsqAwhuMFw3Gsc8AzIsH44c-QiN0G56kxIgiuog8geMwympN-51DGZ29aUlCZILQ8i-e3bVCPSaT1Censu1KCAVo9nfle1KXYc12mZDyEaNX0rGJxqPl9kqqWV4HFmKvKmWIMimgcYSqPu9LuWTtz9WRgpXe0cXbiioSYBvtHsO51tg5bw4nYCtZ4eUJngWvK9eetgNl1Tzrutoei-Mk0ajjYQCgA',
+          cast: 'Christian Bale · Hugh Jackman · Scarlett Johansson · Rebecca Hall',
+          synopsis: 'Cuộc đối đầu ám ảnh giữa hai ảo thuật gia tài ba tại London cuối thế kỷ 19 nhằm tạo ra màn ảo thuật vĩ đại nhất.',
+          favorite: false, status: 'Muốn xem', personalRating: 8, note: ''
+        },
+        {
+          id: 'darkknight', label: 'The Dark Knight', type: 'movie', x: -110, y: 75, z: 90, radius: 11, color: '#96CDF2',
+          rating: 9.0, year: 2008, runtime: '152 phút', director: 'Christopher Nolan', directorId: 'nolan',
+          genres: ['Hành động', 'Tâm lý'], genreIds: ['action', 'drama'],
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrC-2VDdVeYUkVU6SvxvTtKNukecCjsqAwhuMFw3Gsc8AzIsH44c-QiN0G56kxIgiuog8geMwympN-51DGZ29aUlCZILQ8i-e3bVCPSaT1Censu1KCAVo9nfle1KXYc12mZDyEaNX0rGJxqPl9kqqWV4HFmKvKmWIMimgcYSqPu9LuWTtz9WRgpXe0cXbiioSYBvtHsO51tg5bw4nYCtZ4eUJngWvK9eetgNl1Tzrutoei-Mk0ajjYQCgA',
+          cast: 'Christian Bale · Heath Ledger · Aaron Eckhart · Gary Oldman',
+          synopsis: 'Batman đối mặt với Joker — kẻ chủ mưu hỗn loạn đẩy thành phố Gotham vào thử thách đạo đức khắc nghiệt nhất.',
+          favorite: true, status: 'Đã xem', personalRating: 10, note: 'Diễn xuất của Heath Ledger là huyền thoại.'
+        },
+        {
+          id: 'tenet', label: 'Tenet', type: 'movie', x: -55, y: 55, z: -60, radius: 9, color: '#6097B9',
+          rating: 7.3, year: 2020, runtime: '150 phút', director: 'Christopher Nolan', directorId: 'nolan',
+          genres: ['Hành động', 'Khoa học viễn tưởng'], genreIds: ['action', 'scifi'],
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrC-2VDdVeYUkVU6SvxvTtKNukecCjsqAwhuMFw3Gsc8AzIsH44c-QiN0G56kxIgiuog8geMwympN-51DGZ29aUlCZILQ8i-e3bVCPSaT1Censu1KCAVo9nfle1KXYc12mZDyEaNX0rGJxqPl9kqqWV4HFmKvKmWIMimgcYSqPu9LuWTtz9WRgpXe0cXbiioSYBvtHsO51tg5bw4nYCtZ4eUJngWvK9eetgNl1Tzrutoei-Mk0ajjYQCgA',
+          cast: 'John David Washington · Robert Pattinson · Elizabeth Debicki',
+          synopsis: 'Một đặc vụ được trang bị công nghệ nghịch đảo dòng thời gian để ngăn chặn Thế chiến III từ tương lai.',
+          favorite: false, status: 'Đang xem', personalRating: 7, note: ''
+        },
+        {
+          id: 'dune', label: 'Dune: Hành tinh cát', type: 'movie', x: 95, y: -35, z: 60, radius: 10, color: '#96CDF2',
+          rating: 8.0, year: 2021, runtime: '155 phút', director: 'Denis Villeneuve', directorId: 'villeneuve',
+          genres: ['Khoa học viễn tưởng', 'Hành động'], genreIds: ['scifi', 'action'],
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrADID_k_UVGUMPfUQaToDvVHkibBy00sz1I7JRKEzI2-m3kNkxXKNbG5Q6w4sZdYsCVCeVs0Fy5Vm7ndDMTxQ7BM__tz8_4F-86v7pO6C_dwvFVYzD91xQFbNoTCdOEOAyBGbVo-sHAzvXVVJH76lsEBURKW2Z27txPV7ylaTjDFC4tyIMmhMURsZPyr86smWxIjS9Eyj0A9Q--DxB5Gian_AnI9hXm1iUazOCf1gz64TnIsw',
+          cast: 'Timothée Chalamet · Rebecca Ferguson · Oscar Isaac · Zendaya',
+          synopsis: 'Paul Atreides cùng gia tộc tới hành tinh sa mạc Arrakis để bảo vệ nguồn tài nguyên quý giá nhất vũ trụ.',
+          favorite: false, status: 'Muốn xem', personalRating: 8, note: ''
+        },
+        {
+          id: 'bladerunner', label: 'Blade Runner 2049', type: 'movie', x: 105, y: 20, z: -80, radius: 10, color: '#96CDF2',
+          rating: 8.0, year: 2017, runtime: '164 phút', director: 'Denis Villeneuve', directorId: 'villeneuve',
+          genres: ['Khoa học viễn tưởng', 'Bí ẩn'], genreIds: ['scifi', 'mystery'],
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCczaf50EmcUZdfXXTIuCOkjWMqsaslLhV5DcjMmwOtRjzJeOM1vSoGP2zBbVVeilNFn9ot806nlcAktLnIRD4IzZs7A5ss68XUNhd9yjVKmLAh8NMSoggTLl9mLfCz29pbJfj26Igsr7hDux2TAA7XNObDqJcX02OP1CbGV9ui06Wsjx3o5MfrRbaN9opFTK7EO8oOY23FQFkq11gwzcRvz2M0YBPeWez-AxMxZjHUSlFRC92mroohLuHl8bE',
+          cast: 'Ryan Gosling · Harrison Ford · Ana de Armas · Jared Leto',
+          synopsis: 'Một đặc vụ K phát hiện bí mật bị chôn vùi lâu năm có thể đẩy xã hội loài người vào hỗn loạn.',
+          favorite: false, status: 'Muốn xem', personalRating: 8, note: ''
+        },
+        {
+          id: 'arrival', label: 'Arrival', type: 'movie', x: 175, y: -25, z: 15, radius: 10, color: '#96CDF2',
+          rating: 7.9, year: 2016, runtime: '116 phút', director: 'Denis Villeneuve', directorId: 'villeneuve',
+          genres: ['Khoa học viễn tưởng', 'Tâm lý'], genreIds: ['scifi', 'drama'],
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCczaf50EmcUZdfXXTIuCOkjWMqsaslLhV5DcjMmwOtRjzJeOM1vSoGP2zBbVVeilNFn9ot806nlcAktLnIRD4IzZs7A5ss68XUNhd9yjVKmLAh8NMSoggTLl9mLfCz29pbJfj26Igsr7hDux2TAA7XNObDqJcX02OP1CbGV9ui06Wsjx3o5MfrRbaN9opFTK7EO8oOY23FQFkq11gwzcRvz2M0YBPeWez-AxMxZjHUSlFRC92mroohLuHl8bE',
+          cast: 'Amy Adams · Jeremy Renner · Forest Whitaker',
+          synopsis: 'Nhà ngôn ngữ học Louise Banks được quân đội triệu tập để giải mã ngôn ngữ của sinh vật ngoài hành tinh.',
+          favorite: false, status: 'Đã xem', personalRating: 9, note: ''
+        },
+        {
+          id: 'prisoners', label: 'Prisoners', type: 'movie', x: 150, y: 110, z: 25, radius: 10, color: '#96CDF2',
+          rating: 8.2, year: 2013, runtime: '153 phút', director: 'Denis Villeneuve', directorId: 'villeneuve',
+          genres: ['Bí ẩn', 'Tâm lý'], genreIds: ['mystery', 'drama'],
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrADID_k_UVGUMPfUQaToDvVHkibBy00sz1I7JRKEzI2-m3kNkxXKNbG5Q6w4sZdYsCVCeVs0Fy5Vm7ndDMTxQ7BM__tz8_4F-86v7pO6C_dwvFVYzD91xQFbNoTCdOEOAyBGbVo-sHAzvXVVJH76lsEBURKW2Z27txPV7ylaTjDFC4tyIMmhMURsZPyr86smWxIjS9Eyj0A9Q--DxB5Gian_AnI9hXm1iUazOCf1gz64TnIsw',
+          cast: 'Hugh Jackman · Jake Gyllenhaal · Viola Davis · Paul Dano',
+          synopsis: 'Khi hai bé gái mất tích trong ngày Lễ Tạ ơn, người cha tuyệt vọng tự mình điều tra song song với thám tử Loki.',
+          favorite: false, status: 'Muốn xem', personalRating: 8, note: ''
+        }
+      ];
+
+      const edges = [
+        { from: 'inception', to: 'nolan', kind: 'person' },
+        { from: 'interstellar', to: 'nolan', kind: 'person' },
+        { from: 'prestige', to: 'nolan', kind: 'person' },
+        { from: 'darkknight', to: 'nolan', kind: 'person' },
+        { from: 'tenet', to: 'nolan', kind: 'person' },
+        { from: 'dune', to: 'villeneuve', kind: 'person' },
+        { from: 'bladerunner', to: 'villeneuve', kind: 'person' },
+        { from: 'arrival', to: 'villeneuve', kind: 'person' },
+        { from: 'prisoners', to: 'villeneuve', kind: 'person' },
+        { from: 'inception', to: 'scifi', kind: 'genre' },
+        { from: 'inception', to: 'action', kind: 'genre' },
+        { from: 'interstellar', to: 'scifi', kind: 'genre' },
+        { from: 'interstellar', to: 'drama', kind: 'genre' },
+        { from: 'prestige', to: 'mystery', kind: 'genre' },
+        { from: 'prestige', to: 'drama', kind: 'genre' },
+        { from: 'darkknight', to: 'action', kind: 'genre' },
+        { from: 'darkknight', to: 'drama', kind: 'genre' },
+        { from: 'tenet', to: 'action', kind: 'genre' },
+        { from: 'tenet', to: 'scifi', kind: 'genre' },
+        { from: 'dune', to: 'scifi', kind: 'genre' },
+        { from: 'dune', to: 'action', kind: 'genre' },
+        { from: 'bladerunner', to: 'scifi', kind: 'genre' },
+        { from: 'bladerunner', to: 'mystery', kind: 'genre' },
+        { from: 'arrival', to: 'scifi', kind: 'genre' },
+        { from: 'arrival', to: 'drama', kind: 'genre' },
+        { from: 'prisoners', to: 'mystery', kind: 'genre' },
+        { from: 'prisoners', to: 'drama', kind: 'genre' },
+        { from: 'inception', to: 'interstellar', kind: 'similar' },
+        { from: 'interstellar', to: 'arrival', kind: 'similar' },
+        { from: 'dune', to: 'bladerunner', kind: 'similar' }
+      ];
+
+      // Sync genre & director node meta counts dynamically from edges
+      nodes.forEach(n => {
+        if (n.type === 'genre' || n.type === 'person') {
+          const connectedMovies = edges.filter(e => e.to === n.id || e.from === n.id).length;
+          n.meta = (n.type === 'person' ? 'Đạo diễn' : 'Thể loại') + ' · ' + connectedMovies + ' phim kết nối';
+        }
+      });
+
+      const STORAGE_KEY = 'cinegraph_3d_state_v1';
+      let currentUser = null;
+      let registeredUsers = [{ name: 'Minh Anh', email: 'minhanh@cinegraph.vn', pwd: '12345678' }];
+
+      function safeLoadState() {
+        try {
+          if (typeof window.localStorage === 'undefined') return;
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (data.movies) {
+            nodes.forEach(n => {
+              if (n.type === 'movie' && data.movies[n.id]) {
+                const saved = data.movies[n.id];
+                if (typeof saved.favorite === 'boolean') n.favorite = saved.favorite;
+                if (typeof saved.personalRating === 'number') n.personalRating = saved.personalRating;
+                if (typeof saved.status === 'string') n.status = saved.status;
+                if (typeof saved.note === 'string') n.note = saved.note;
+              }
+            });
+          }
+          if (Array.isArray(data.registeredUsers)) registeredUsers = data.registeredUsers;
+          if (data.currentUser) currentUser = data.currentUser;
+        } catch (err) {}
+      }
+
+      function safeSaveState() {
+        try {
+          if (typeof window.localStorage === 'undefined') return;
+          const moviesPayload = {};
+          nodes.forEach(n => {
+            if (n.type === 'movie') {
+              moviesPayload[n.id] = {
+                favorite: n.favorite,
+                personalRating: n.personalRating,
+                status: n.status,
+                note: n.note
+              };
+            }
+          });
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            movies: moviesPayload,
+            currentUser,
+            registeredUsers
+          }));
+        } catch (err) {}
+      }
+
+      safeLoadState();
+
+      const canvas = document.getElementById('graph-canvas');
+      const ctx = canvas.getContext('2d');
+      const tooltip = document.getElementById('node-tooltip');
+      const tooltipTitle = document.getElementById('tooltip-title');
+      const tooltipMeta = document.getElementById('tooltip-meta');
+
+      let rotX = 0.25, rotY = -0.35, targetRotX = 0.25, targetRotY = -0.35;
+      let zoom = 1.25, targetZoom = 1.25;
+      let isDragging = false, lastX = 0, lastY = 0;
+      let hoveredNode = null;
+      let selectedMovieId = 'inception';
+      let activeFilter = { type: 'all', value: 'all' };
+      let is2DMode = false;
+      let projectedCache = [];
+
+      function getFilteredSet() {
+        if (activeFilter.type === 'all') return new Set(nodes.map(n => n.id));
+        const active = new Set();
+        if (activeFilter.type === 'favorites') {
+          nodes.forEach(n => {
+            if (n.type === 'movie' && n.favorite) {
+              active.add(n.id);
+              active.add(n.directorId);
+              n.genreIds.forEach(g => active.add(g));
+            }
+          });
+          return active;
+        }
+        active.add(activeFilter.value);
+        edges.forEach(e => {
+          if (e.from === activeFilter.value) active.add(e.to);
+          if (e.to === activeFilter.value) active.add(e.from);
+        });
+        return active;
+      }
+
+      function render2DGrid() {
+        const container = document.getElementById('grid-2d-container');
+        const activeSet = getFilteredSet();
+        const movies = nodes.filter(n => n.type === 'movie' && activeSet.has(n.id));
+        document.getElementById('grid-2d-count').textContent = movies.length + ' phim';
+        if (!movies.length) {
+          container.innerHTML = '<div class="col-span-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg text-center"><p class="font-body text-body-md text-dark-on-surface-variant">Chưa có phim nào trong bộ lọc này.</p></div>';
+          return;
+        }
+        container.innerHTML = movies.map(m => {
+          const isSelected = m.id === selectedMovieId;
+          const borderClass = isSelected ? 'border-dark-primary' : 'border-dark-outline-variant hover:border-dark-primary';
+          const favClass = m.favorite ? 'text-dark-secondary' : 'text-dark-on-surface-variant hover:text-dark-secondary';
+          const favLabel = m.favorite ? '★ Đã lưu' : '☆ Lưu phim';
+          return '<article data-movie-card="' + m.id + '" class="rounded-lg bg-dark-surface-container border ' + borderClass + ' p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-colors duration-state-change">' +
+            '<div class="flex items-start gap-gutter-sm">' +
+              '<img src="' + m.poster + '" alt="' + m.label + '" class="w-20 h-28 object-cover rounded-sm border border-dark-outline-variant shrink-0" />' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<span class="font-label text-label-sm text-dark-secondary tabular-nums">TMDB ' + m.rating.toFixed(1) + '</span>' +
+                '<h3 class="font-headline text-headline-sm text-dark-on-surface">' + m.label + '</h3>' +
+                '<p class="font-body text-body-sm text-dark-on-surface-variant">' + m.director + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant">' +
+              '<button type="button" data-fav-toggle="' + m.id + '" class="font-label text-label-sm ' + favClass + ' hover:underline">' + favLabel + '</button>' +
+              '<button type="button" data-open-detail="' + m.id + '" class="font-label text-label-sm text-dark-primary hover:underline">Chi tiết →</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        container.querySelectorAll('[data-movie-card]').forEach(el => {
+          el.addEventListener('click', () => selectMovie(el.getAttribute('data-movie-card')));
+        });
+        container.querySelectorAll('[data-open-detail]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            selectMovie(btn.getAttribute('data-open-detail'));
+          });
+        });
+        container.querySelectorAll('[data-fav-toggle]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const m = nodes.find(n => n.id === btn.getAttribute('data-fav-toggle'));
+            if (m) {
+              m.favorite = !m.favorite;
+              updateFavoriteButton(m);
+              if (m.id === selectedMovieId) syncPersonalTrackingUI(m);
+            }
+          });
+        });
+      }
+
+      function renderFavoritesView() {
+        const container = document.getElementById('favorites-list-container');
+        if (!container) return;
+        const favMovies = nodes.filter(n => n.type === 'movie' && n.favorite);
+        document.getElementById('fav-view-count').textContent = favMovies.length + ' phim đã lưu';
+        if (!favMovies.length) {
+          container.innerHTML = '<div class="col-span-full rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg text-center"><p class="font-body text-body-md text-dark-on-surface-variant">Bạn chưa lưu phim yêu thích nào. Hãy chọn phim ở Mạng lưới 3D hoặc Chế độ 2D để lưu.</p></div>';
+          return;
+        }
+        container.innerHTML = favMovies.map(m => {
+          const isSelected = m.id === selectedMovieId;
+          const borderClass = isSelected ? 'border-dark-primary' : 'border-dark-outline-variant hover:border-dark-primary';
+          return '<article data-fav-card="' + m.id + '" class="rounded-lg bg-dark-surface-container border ' + borderClass + ' p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-colors duration-state-change">' +
+            '<div class="flex items-start gap-gutter-sm">' +
+              '<img src="' + m.poster + '" alt="' + m.label + '" class="w-20 h-28 object-cover rounded-sm border border-dark-outline-variant shrink-0" />' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<span class="font-label text-label-sm text-dark-secondary tabular-nums">TMDB ' + m.rating.toFixed(1) + ' · ' + m.personalRating + '/10 ★</span>' +
+                '<h3 class="font-headline text-headline-sm text-dark-on-surface">' + m.label + '</h3>' +
+                '<p class="font-body text-body-sm text-dark-on-surface-variant">' + m.director + ' · ' + m.status + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant">' +
+              '<button type="button" data-fav-remove="' + m.id + '" class="font-label text-label-sm text-dark-error hover:underline">Bỏ yêu thích</button>' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<button type="button" data-fav-detail="' + m.id + '" class="font-label text-label-sm text-dark-primary hover:underline">Xem chi tiết</button>' +
+                '<button type="button" data-fav-open3d="' + m.id + '" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-primary-container text-dark-on-surface border border-dark-primary font-label text-label-sm">3D</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        container.querySelectorAll('[data-fav-card]').forEach(el => {
+          el.addEventListener('click', () => selectMovie(el.getAttribute('data-fav-card')));
+        });
+        container.querySelectorAll('[data-fav-detail]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            selectMovie(btn.getAttribute('data-fav-detail'));
+          });
+        });
+        container.querySelectorAll('[data-fav-open3d]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            setMainView('3d');
+            selectMovie(btn.getAttribute('data-fav-open3d'));
+          });
+        });
+        container.querySelectorAll('[data-fav-remove]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const m = nodes.find(n => n.id === btn.getAttribute('data-fav-remove'));
+            if (m) {
+              m.favorite = false;
+              updateFavoriteButton(m);
+              if (m.id === selectedMovieId) syncPersonalTrackingUI(m);
+            }
+          });
+        });
+      }
+
+      function project(node, width, height) {
+        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+        const x1 = node.x * cosY - node.z * sinY;
+        const z1 = node.z * cosY + node.x * sinY;
+        const y2 = node.y * cosX - z1 * sinX;
+        const z2 = z1 * cosX + node.y * sinX;
+        const fov = 560 * zoom;
+        const dist = fov + z2 + 280;
+        const scale = dist > 20 ? fov / dist : 0.05;
+        return { sx: width / 2 + x1 * scale, sy: height / 2 + y2 * scale, scale, z: z2 };
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function render3D() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = rect.width, h = rect.height;
+        rotX += (targetRotX - rotX) * 0.09;
+        rotY += (targetRotY - rotY) * 0.09;
+        zoom += (targetZoom - zoom) * 0.1;
+        if (!isDragging && activeFilter.type === 'all') targetRotY += 0.0012;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#1D2022';
+        for (let gx = 40; gx < w; gx += 48) {
+          for (let gy = 40; gy < h; gy += 48) ctx.fillRect(gx, gy, 1.5, 1.5);
+        }
+
+        const activeSet = getFilteredSet();
+        const nodeMap = {};
+        projectedCache = nodes.map(n => {
+          const p = project(n, w, h);
+          const item = { node: n, ...p, isActive: activeSet.has(n.id) };
+          nodeMap[n.id] = item;
+          return item;
+        });
+
+        edges.forEach(e => {
+          const a = nodeMap[e.from], b = nodeMap[e.to];
+          if (!a || !b) return;
+          const edgeActive = a.isActive && b.isActive;
+          ctx.beginPath();
+          ctx.moveTo(a.sx, a.sy);
+          ctx.lineTo(b.sx, b.sy);
+          if (e.kind === 'similar') {
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = edgeActive ? 'rgba(150, 205, 242, 0.35)' : 'rgba(65, 72, 77, 0.15)';
+          } else {
+            ctx.setLineDash([]);
+            ctx.strokeStyle = edgeActive ? 'rgba(192, 199, 206, 0.38)' : 'rgba(65, 72, 77, 0.12)';
+          }
+          ctx.lineWidth = edgeActive ? 1.25 : 0.7;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
+
+        projectedCache.sort((a, b) => b.z - a.z);
+        projectedCache.forEach(item => {
+          const { node, sx, sy, scale, isActive } = item;
+          const r = Math.max(4, node.radius * scale * 1.15);
+          const isSelected = node.id === selectedMovieId;
+          const isHovered = hoveredNode && hoveredNode.id === node.id;
+          ctx.globalAlpha = isActive ? 1 : 0.12;
+
+          if ((node.type === 'movie' && node.favorite) || isSelected) {
+            ctx.beginPath();
+            ctx.arc(sx, sy, r + 4.5, 0, Math.PI * 2);
+            ctx.strokeStyle = isSelected ? '#96CDF2' : '#E3D92E';
+            ctx.lineWidth = isSelected ? 2.5 : 1.8;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.fillStyle = node.color;
+          ctx.fill();
+
+          if (isActive || isHovered) {
+            ctx.font = node.type === 'person' ? '600 12px "Ubuntu", sans-serif' : '500 11px "Ubuntu", sans-serif';
+            ctx.textAlign = 'center';
+            const textW = ctx.measureText(node.label).width;
+            ctx.fillStyle = 'rgba(12, 15, 17, 0.82)';
+            ctx.fillRect(sx - textW / 2 - 4, sy + r + 3, textW + 8, 15);
+            ctx.fillStyle = isSelected ? '#96CDF2' : '#E1E2E5';
+            ctx.fillText(node.label, sx, sy + r + 14);
+          }
+          ctx.globalAlpha = 1;
+        });
+
+        requestAnimationFrame(render3D);
+      }
+
+      function focusCameraOnNode(node) {
+        if (!node) return;
+        targetRotY = -Math.atan2(node.x, node.z + 200) * 0.6;
+        targetRotX = Math.atan2(node.y, 260) * 0.5;
+        targetZoom = 1.45;
+      }
+
+      function syncPersonalTrackingUI(movie) {
+        document.getElementById('personal-note').value = movie.note || '';
+        document.getElementById('personal-rating-label').textContent = movie.personalRating + '/10';
+        document.querySelectorAll('.star-btn').forEach(btn => {
+          const val = parseInt(btn.dataset.star, 10);
+          btn.classList.toggle('text-dark-secondary', val <= movie.personalRating);
+          btn.classList.toggle('text-dark-on-surface-variant', val > movie.personalRating);
+        });
+        document.querySelectorAll('.status-pill').forEach(p => {
+          const active = p.dataset.status === movie.status;
+          p.classList.toggle('bg-dark-primary-container', active);
+          p.classList.toggle('text-dark-on-surface', active);
+          p.classList.toggle('border-dark-primary', active);
+          p.classList.toggle('bg-dark-surface-container', !active);
+          p.classList.toggle('text-dark-on-surface-variant', !active);
+          p.classList.toggle('border-dark-outline-variant', !active);
+        });
+      }
+
+      function selectMovie(movieId) {
+        const m = nodes.find(n => n.id === movieId && n.type === 'movie');
+        if (!m) return;
+        selectedMovieId = m.id;
+        document.getElementById('detail-poster').src = m.poster;
+        document.getElementById('detail-poster').alt = 'Poster phim ' + m.label;
+        document.getElementById('detail-title').textContent = m.label;
+        document.getElementById('detail-tmdb').textContent = 'TMDB ' + m.rating.toFixed(1);
+        document.getElementById('detail-year-runtime').textContent = m.year + ' · ' + m.runtime;
+        document.getElementById('detail-director').textContent = m.director;
+        document.getElementById('detail-director-btn').dataset.directorId = m.directorId;
+        document.getElementById('detail-synopsis').textContent = m.synopsis;
+        document.getElementById('detail-cast').textContent = m.cast;
+        document.getElementById('trailer-modal-title').textContent = 'Trailer — ' + m.label;
+
+        document.getElementById('detail-genres').innerHTML = m.genres.map((g, idx) =>
+          '<button type="button" data-detail-genre="' + m.genreIds[idx] + '" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-tertiary-container text-dark-on-surface border border-dark-tertiary hover:bg-dark-primary-container hover:border-dark-primary font-label text-label-sm transition-colors duration-state-change">' + g + '</button>'
+        ).join('');
+        document.querySelectorAll('[data-detail-genre]').forEach(btn => {
+          btn.addEventListener('click', () => applyFilter('genre', btn.dataset.detailGenre));
+        });
+
+        updateFavoriteButton(m);
+        syncPersonalTrackingUI(m);
+        switchInspectorTab('detail');
+        focusCameraOnNode(m);
+        if (is2DMode) render2DGrid();
+      }
+
+      function updateFavoriteButton(movie) {
+        const btnText = document.getElementById('btn-fav-text');
+        const btn = document.getElementById('btn-toggle-favorite');
+        const iconEl = btn.querySelector('.material-symbols-outlined');
+        if (movie.favorite) {
+          btnText.textContent = 'Đã lưu';
+          if (iconEl) iconEl.textContent = 'bookmark_added';
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface', 'border', 'border-dark-outline-variant');
+        } else {
+          btnText.textContent = 'Lưu yêu thích';
+          if (iconEl) iconEl.textContent = 'bookmark_add';
+          btn.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+          btn.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface', 'border', 'border-dark-outline-variant');
+        }
+        const favCount = nodes.filter(n => n.type === 'movie' && n.favorite).length;
+        document.getElementById('fav-count-label').textContent = 'Yêu thích (' + favCount + ')';
+        safeSaveState();
+        if (is2DMode) render2DGrid();
+        if (!document.getElementById('view-home').classList.contains('hidden')) renderHomeList();
+        if (!document.getElementById('view-favorites').classList.contains('hidden')) renderFavoritesView();
+      }
+
+      function applyFilter(type, value) {
+        if (type !== 'all' && activeFilter.type === type && activeFilter.value === value) {
+          type = 'all';
+          value = 'all';
+        }
+        activeFilter = { type, value };
+        if (currentViewMode === 'favorites' && type !== 'all') {
+          setMainView('3d');
+        }
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+          const isMatch = chip.dataset.filterType === type && chip.dataset.filterValue === value;
+          chip.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          chip.classList.toggle('bg-dark-primary-container', isMatch);
+          chip.classList.toggle('border-dark-primary', isMatch);
+          chip.classList.toggle('bg-dark-surface-container-high', !isMatch);
+          chip.classList.toggle('border-dark-outline-variant', !isMatch);
+        });
+
+        const activeSet = getFilteredSet();
+        const movieCount = nodes.filter(n => n.type === 'movie' && activeSet.has(n.id)).length;
+        const activeEdgeCount = edges.filter(e => activeSet.has(e.from) && activeSet.has(e.to)).length;
+        const targetNode = nodes.find(n => n.id === value);
+        document.getElementById('active-focus-status').textContent =
+          type === 'all'
+            ? nodes.length + ' nút · ' + edges.length + ' liên kết'
+            : 'Đang lọc: ' + (targetNode ? targetNode.label : 'Yêu thích') + ' (' + movieCount + ' phim · ' + activeSet.size + ' nút · ' + activeEdgeCount + ' liên kết)';
+
+        if (targetNode) focusCameraOnNode(targetNode);
+        else { targetRotX = 0.25; targetRotY = -0.35; targetZoom = 1.25; }
+        if (is2DMode) render2DGrid();
+        if (!document.getElementById('view-home').classList.contains('hidden')) renderHomeList();
+      }
+
+      function switchInspectorTab(tab) {
+        const detailPanel = document.getElementById('panel-detail');
+        const aiPanel = document.getElementById('panel-ai');
+        const btnDetail = document.getElementById('tab-btn-detail');
+        const btnAi = document.getElementById('tab-btn-ai');
+        const isDetail = tab === 'detail';
+        detailPanel.classList.toggle('hidden', !isDetail);
+        aiPanel.classList.toggle('hidden', isDetail);
+        btnDetail.classList.toggle('bg-dark-primary-container', isDetail);
+        btnDetail.classList.toggle('border-dark-primary', isDetail);
+        btnDetail.classList.toggle('text-dark-on-surface', isDetail);
+        btnDetail.classList.toggle('bg-dark-surface-container-high', !isDetail);
+        btnDetail.classList.toggle('text-dark-on-surface-variant', !isDetail);
+        btnAi.classList.toggle('bg-dark-primary-container', !isDetail);
+        btnAi.classList.toggle('border-dark-primary', !isDetail);
+        btnAi.classList.toggle('text-dark-on-surface', !isDetail);
+        btnAi.classList.toggle('bg-dark-surface-container-high', isDetail);
+        btnAi.classList.toggle('text-dark-on-surface-variant', isDetail);
+      }
+
+      function renderHomeList() {
+        const listEl = document.getElementById('home-movie-list');
+        if (!listEl) return;
+        const activeSet = getFilteredSet();
+        const movies = nodes.filter(n => n.type === 'movie' && activeSet.has(n.id));
+        listEl.innerHTML = movies.map(m => {
+          const isSelected = m.id === selectedMovieId;
+          const borderClass = isSelected ? 'border-dark-primary' : 'border-dark-outline-variant hover:border-dark-primary';
+          return '<article data-home-card="' + m.id + '" class="rounded-lg bg-dark-surface-container border ' + borderClass + ' p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-colors duration-state-change">' +
+            '<div class="flex items-start gap-gutter-sm">' +
+              '<img src="' + m.poster + '" alt="' + m.label + '" class="w-16 h-24 object-cover rounded-sm border border-dark-outline-variant shrink-0" />' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<span class="font-label text-label-sm text-dark-secondary tabular-nums">TMDB ' + m.rating.toFixed(1) + '</span>' +
+                '<h4 class="font-headline text-headline-sm text-dark-on-surface">' + m.label + '</h4>' +
+                '<p class="font-body text-body-sm text-dark-on-surface-variant">' + m.director + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant">' +
+              '<button type="button" data-home-fav="' + m.id + '" class="font-label text-label-sm ' + (m.favorite ? 'text-dark-secondary' : 'text-dark-on-surface-variant') + ' hover:underline">' + (m.favorite ? '★ Đã lưu' : '☆ Lưu phim') + '</button>' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<button type="button" data-home-detail="' + m.id + '" class="font-label text-label-sm text-dark-primary hover:underline">Chi tiết</button>' +
+                '<button type="button" data-home-open3d="' + m.id + '" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-primary-container text-dark-on-surface border border-dark-primary font-label text-label-sm hover:bg-dark-primary hover:text-dark-on-primary">3D</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        listEl.querySelectorAll('[data-home-card]').forEach(el => {
+          el.addEventListener('click', () => {
+            selectMovie(el.getAttribute('data-home-card'));
+            renderHomeList();
+          });
+        });
+        listEl.querySelectorAll('[data-home-detail]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            selectMovie(btn.getAttribute('data-home-detail'));
+            renderHomeList();
+          });
+        });
+        listEl.querySelectorAll('[data-home-open3d]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            setMainView('3d');
+            selectMovie(btn.getAttribute('data-home-open3d'));
+          });
+        });
+        listEl.querySelectorAll('[data-home-fav]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const m = nodes.find(n => n.id === btn.getAttribute('data-home-fav'));
+            if (m) {
+              m.favorite = !m.favorite;
+              updateFavoriteButton(m);
+            }
+          });
+        });
+      }
+
+      let currentViewMode = '3d';
+      function setMainView(mode) {
+        currentViewMode = mode;
+        is2DMode = mode === '2d';
+        const v3d = document.getElementById('view-3d');
+        const v2d = document.getElementById('view-2d');
+        const vHome = document.getElementById('view-home');
+        const vFav = document.getElementById('view-favorites');
+        const bHome = document.getElementById('btn-view-home');
+        const b3d = document.getElementById('btn-view-3d');
+        const b2d = document.getElementById('btn-toggle-view');
+        const bFav = document.getElementById('btn-filter-favorites');
+
+        v3d.classList.toggle('hidden', mode !== '3d');
+        v2d.classList.toggle('hidden', mode !== '2d');
+        v2d.classList.toggle('flex', mode === '2d');
+        vHome.classList.toggle('hidden', mode !== 'home');
+        vHome.classList.toggle('flex', mode === 'home');
+        vFav.classList.toggle('hidden', mode !== 'favorites');
+        vFav.classList.toggle('flex', mode === 'favorites');
+
+        [
+          [bHome, mode === 'home'],
+          [b3d, mode === '3d'],
+          [b2d, mode === '2d'],
+          [bFav, mode === 'favorites']
+        ].forEach(([btn, active]) => {
+          btn.classList.toggle('bg-dark-primary-container', active);
+          btn.classList.toggle('border-dark-primary', active);
+          btn.classList.toggle('bg-dark-surface-container-high', !active);
+          btn.classList.toggle('border-dark-outline-variant', !active);
+        });
+
+        if (mode === '2d') render2DGrid();
+        else if (mode === 'home') renderHomeList();
+        else if (mode === 'favorites') renderFavoritesView();
+        else resizeCanvas();
+      }
+
+      document.getElementById('btn-view-home').addEventListener('click', () => setMainView('home'));
+      document.getElementById('btn-view-3d').addEventListener('click', () => setMainView('3d'));
+      document.getElementById('btn-toggle-view').addEventListener('click', () => setMainView('2d'));
+      document.getElementById('home-cta-3d').addEventListener('click', () => setMainView('3d'));
+      document.getElementById('home-cta-ai').addEventListener('click', () => switchInspectorTab('ai'));
+
+      // Canvas mouse/wheel
+      canvas.addEventListener('mousedown', e => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      window.addEventListener('mousemove', e => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        if (isDragging) {
+          targetRotY += (e.clientX - lastX) * 0.008;
+          targetRotX += (e.clientY - lastY) * 0.008;
+          lastX = e.clientX; lastY = e.clientY;
+        }
+        let found = null;
+        for (let i = projectedCache.length - 1; i >= 0; i--) {
+          const item = projectedCache[i];
+          const r = Math.max(8, item.node.radius * item.scale * 1.3);
+          if ((mx - item.sx) ** 2 + (my - item.sy) ** 2 <= r * r) { found = item; break; }
+        }
+        hoveredNode = found ? found.node : null;
+        if (found && mx >= 0 && my >= 0 && mx <= rect.width && my <= rect.height) {
+          tooltipTitle.textContent = found.node.label;
+          tooltipMeta.textContent = found.node.type === 'movie' ? 'Phim · TMDB ' + found.node.rating.toFixed(1) : found.node.meta;
+          tooltip.style.left = Math.min(rect.width - 180, found.sx + 14) + 'px';
+          tooltip.style.top = Math.max(10, found.sy - 14) + 'px';
+          tooltip.classList.remove('hidden');
+        } else {
+          tooltip.classList.add('hidden');
+        }
+      });
+
+      canvas.addEventListener('click', () => {
+        if (!hoveredNode) return;
+        if (hoveredNode.type === 'movie') selectMovie(hoveredNode.id);
+        else applyFilter(hoveredNode.type, hoveredNode.id);
+      });
+      canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        targetZoom = Math.min(2.4, Math.max(0.7, targetZoom - e.deltaY * 0.001));
+      }, { passive: false });
+
+      document.getElementById('btn-zoom-in').addEventListener('click', () => { targetZoom = Math.min(2.4, targetZoom + 0.25); });
+      document.getElementById('btn-zoom-out').addEventListener('click', () => { targetZoom = Math.max(0.7, targetZoom - 0.25); });
+      document.getElementById('btn-reset-camera').addEventListener('click', () => applyFilter('all', 'all'));
+      document.getElementById('tab-btn-detail').addEventListener('click', () => switchInspectorTab('detail'));
+      document.getElementById('tab-btn-ai').addEventListener('click', () => switchInspectorTab('ai'));
+      document.querySelectorAll('.filter-chip').forEach(c => c.addEventListener('click', () => applyFilter(c.dataset.filterType, c.dataset.filterValue)));
+      document.getElementById('btn-filter-favorites').addEventListener('click', () => {
+        setMainView(currentViewMode === 'favorites' ? '3d' : 'favorites');
+      });
+      document.getElementById('detail-director-btn').addEventListener('click', () => applyFilter('person', document.getElementById('detail-director-btn').dataset.directorId || 'nolan'));
+
+      document.getElementById('btn-toggle-favorite').addEventListener('click', () => {
+        const m = nodes.find(n => n.id === selectedMovieId);
+        if (m) { m.favorite = !m.favorite; updateFavoriteButton(m); }
+      });
+
+      document.querySelectorAll('.star-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = nodes.find(n => n.id === selectedMovieId);
+          if (m) { m.personalRating = parseInt(btn.dataset.star, 10); syncPersonalTrackingUI(m); safeSaveState(); }
+        });
+      });
+
+      document.querySelectorAll('.status-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const m = nodes.find(n => n.id === selectedMovieId);
+          if (m) { m.status = pill.dataset.status; syncPersonalTrackingUI(m); safeSaveState(); }
+        });
+      });
+
+      document.getElementById('personal-note').addEventListener('input', e => {
+        const m = nodes.find(n => n.id === selectedMovieId);
+        if (m) { m.note = e.target.value; safeSaveState(); }
+      });
+
+      // Trailer & Auth Modals with real Session State
+      const modalTrailer = document.getElementById('modal-trailer');
+      document.getElementById('btn-watch-trailer').addEventListener('click', () => { modalTrailer.classList.remove('hidden'); modalTrailer.classList.add('flex'); });
+      document.getElementById('btn-close-trailer').addEventListener('click', () => { modalTrailer.classList.add('hidden'); modalTrailer.classList.remove('flex'); });
+
+      const modalAuth = document.getElementById('modal-auth');
+      const authFeedback = document.getElementById('modal-auth-feedback');
+      let authMode = 'login';
+
+      function showAuthFeedback(msg, isError) {
+        authFeedback.textContent = msg;
+        authFeedback.classList.remove('hidden', 'bg-dark-primary-container', 'border-dark-primary', 'bg-dark-error-container', 'border-dark-error', 'text-dark-on-error-container');
+        if (isError) {
+          authFeedback.classList.add('bg-dark-error-container', 'border-dark-error', 'text-dark-on-error-container');
+        } else {
+          authFeedback.classList.add('bg-dark-primary-container', 'border-dark-primary', 'text-dark-on-surface');
+        }
+      }
+
+      function renderAuthUI() {
+        const authBtnLabel = document.getElementById('auth-btn-label');
+        const btnOpenReg = document.getElementById('btn-open-register');
+        const sessionBox = document.getElementById('modal-auth-session');
+        const guestBox = document.getElementById('modal-auth-guest');
+        if (currentUser) {
+          authBtnLabel.textContent = currentUser.name;
+          if (btnOpenReg) btnOpenReg.classList.add('hidden');
+          document.getElementById('session-user-name').textContent = currentUser.name;
+          document.getElementById('session-user-email').textContent = currentUser.email;
+          sessionBox.classList.remove('hidden'); sessionBox.classList.add('flex');
+          guestBox.classList.add('hidden'); guestBox.classList.remove('flex');
+        } else {
+          authBtnLabel.textContent = 'Đăng nhập';
+          if (btnOpenReg) btnOpenReg.classList.remove('hidden');
+          sessionBox.classList.add('hidden'); sessionBox.classList.remove('flex');
+          guestBox.classList.remove('hidden'); guestBox.classList.add('flex');
+        }
+      }
+
+      function setAuthMode(mode) {
+        authMode = mode;
+        authFeedback.classList.add('hidden');
+        const nameGroup = document.getElementById('modal-name-group');
+        const submitBtn = document.getElementById('modal-auth-submit');
+        const tabLogin = document.getElementById('modal-tab-login');
+        const tabReg = document.getElementById('modal-tab-register');
+        const emailInput = document.getElementById('modal-auth-email');
+        const pwdInput = document.getElementById('modal-auth-pwd');
+
+        if (mode === 'register') {
+          nameGroup.classList.remove('hidden');
+          nameGroup.classList.add('flex');
+          submitBtn.textContent = 'Tạo tài khoản';
+          tabReg.classList.add('bg-dark-primary-container', 'border', 'border-dark-primary', 'text-dark-on-surface');
+          tabReg.classList.remove('text-dark-on-surface-variant');
+          tabLogin.classList.remove('bg-dark-primary-container', 'border', 'border-dark-primary', 'text-dark-on-surface');
+          tabLogin.classList.add('text-dark-on-surface-variant');
+          if (emailInput.value.trim() === 'minhanh@cinegraph.vn') {
+            emailInput.value = '';
+            pwdInput.value = '';
+          }
+        } else {
+          nameGroup.classList.add('hidden');
+          nameGroup.classList.remove('flex');
+          submitBtn.textContent = 'Đăng nhập ngay';
+          tabLogin.classList.add('bg-dark-primary-container', 'border', 'border-dark-primary', 'text-dark-on-surface');
+          tabLogin.classList.remove('text-dark-on-surface-variant');
+          tabReg.classList.remove('bg-dark-primary-container', 'border', 'border-dark-primary', 'text-dark-on-surface');
+          tabReg.classList.add('text-dark-on-surface-variant');
+          if (!emailInput.value.trim()) {
+            emailInput.value = 'minhanh@cinegraph.vn';
+            pwdInput.value = '12345678';
+          }
+        }
+      }
+
+      function openAuthModal(mode) {
+        setAuthMode(mode || 'login');
+        renderAuthUI();
+        modalAuth.classList.remove('hidden');
+        modalAuth.classList.add('flex');
+      }
+
+      document.getElementById('btn-open-auth').addEventListener('click', () => openAuthModal('login'));
+      document.getElementById('btn-open-register').addEventListener('click', () => openAuthModal('register'));
+      document.getElementById('btn-close-auth').addEventListener('click', () => { modalAuth.classList.add('hidden'); modalAuth.classList.remove('flex'); });
+      modalAuth.addEventListener('click', e => {
+        if (e.target === modalAuth) { modalAuth.classList.add('hidden'); modalAuth.classList.remove('flex'); }
+      });
+
+      document.getElementById('modal-tab-login').addEventListener('click', () => setAuthMode('login'));
+      document.getElementById('modal-tab-register').addEventListener('click', () => setAuthMode('register'));
+
+      let toastTimer = null;
+      function showMainToast(msg) {
+        const toast = document.getElementById('main-toast');
+        const toastText = document.getElementById('main-toast-text');
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3500);
+      }
+
+      function closeAuthModal() {
+        modalAuth.classList.add('hidden');
+        modalAuth.classList.remove('flex');
+      }
+
+      function handleAuthSubmit() {
+        const emailVal = document.getElementById('modal-auth-email').value.trim().toLowerCase();
+        const pwdVal = document.getElementById('modal-auth-pwd').value;
+        const nameVal = document.getElementById('modal-auth-name').value.trim();
+
+        if (!emailVal || !emailVal.includes('@')) {
+          showAuthFeedback('Vui lòng nhập địa chỉ email hợp lệ.', true);
+          return;
+        }
+
+        if (authMode === 'register') {
+          if (!nameVal) { showAuthFeedback('Vui lòng nhập họ và tên để đăng ký.', true); return; }
+          if (pwdVal.length < 6) { showAuthFeedback('Mật khẩu cần ít nhất 6 ký tự.', true); return; }
+          const existing = registeredUsers.find(u => u.email === emailVal);
+          if (existing) { showAuthFeedback('Email này đã được đăng ký. Hãy chuyển sang Đăng nhập.', true); return; }
+          const newUser = { name: nameVal, email: emailVal, pwd: pwdVal };
+          registeredUsers.push(newUser);
+          currentUser = { name: newUser.name, email: newUser.email };
+          safeSaveState();
+          renderAuthUI();
+          closeAuthModal();
+          showMainToast('Đăng ký thành công · Chào mừng ' + currentUser.name);
+        } else {
+          if (!pwdVal) { showAuthFeedback('Vui lòng nhập mật khẩu.', true); return; }
+          const matched = registeredUsers.find(u => u.email === emailVal && u.pwd === pwdVal);
+          if (!matched) { showAuthFeedback('Email hoặc mật khẩu chưa đúng.', true); return; }
+          currentUser = { name: matched.name, email: matched.email };
+          safeSaveState();
+          renderAuthUI();
+          closeAuthModal();
+          showMainToast('Đăng nhập thành công · Xin chào ' + currentUser.name);
+        }
+      }
+
+      document.getElementById('modal-auth-submit').addEventListener('click', handleAuthSubmit);
+      ['modal-auth-name', 'modal-auth-email', 'modal-auth-pwd'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); handleAuthSubmit(); } });
+      });
+
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        currentUser = null;
+        safeSaveState();
+        setAuthMode('login');
+        renderAuthUI();
+        closeAuthModal();
+        showMainToast('Bạn đã đăng xuất. Mạng lưới khám phá vẫn hoạt động bình thường.');
+      });
+
+      // Live Search Suggestions with Click-Outside & Escape
+      const searchForm = document.getElementById('global-search-form');
+      const searchInput = document.getElementById('search-input-02');
+      const suggestionsBox = document.getElementById('search-suggestions-01');
+
+      function closeSuggestions() {
+        suggestionsBox.classList.add('hidden');
+        suggestionsBox.classList.remove('flex');
+        searchInput.setAttribute('aria-expanded', 'false');
+      }
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) { closeSuggestions(); return; }
+        const matches = nodes.filter(n =>
+          n.label.toLowerCase().includes(q) ||
+          (n.director && n.director.toLowerCase().includes(q)) ||
+          (n.cast && n.cast.toLowerCase().includes(q))
+        ).slice(0, 6);
+        if (!matches.length) { closeSuggestions(); return; }
+        suggestionsBox.innerHTML = matches.map(n => {
+          const badge = n.type === 'movie' ? 'PHIM' : (n.type === 'person' ? 'ĐẠO DIỄN' : 'THỂ LOẠI');
+          return '<li role="option" data-node-id="' + n.id + '" data-node-type="' + n.type + '" class="px-gutter-sm py-gutter-xs rounded-sm hover:bg-dark-surface-container-high flex items-center justify-between cursor-pointer">' +
+            '<span class="font-body text-body-md text-dark-on-surface">' + n.label + '</span>' +
+            '<span class="font-label text-label-sm text-dark-primary">' + badge + '</span>' +
+          '</li>';
+        }).join('');
+        suggestionsBox.classList.remove('hidden'); suggestionsBox.classList.add('flex');
+        searchInput.setAttribute('aria-expanded', 'true');
+        suggestionsBox.querySelectorAll('li').forEach(li => {
+          li.addEventListener('click', () => {
+            closeSuggestions();
+            searchInput.value = li.querySelector('span').textContent;
+            if (li.getAttribute('data-node-type') === 'movie') selectMovie(li.getAttribute('data-node-id'));
+            else applyFilter(li.getAttribute('data-node-type'), li.getAttribute('data-node-id'));
+          });
+        });
+      });
+
+      searchForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) return;
+        const hit = nodes.find(n => n.label.toLowerCase().includes(q));
+        closeSuggestions();
+        if (hit) {
+          if (hit.type === 'movie') selectMovie(hit.id);
+          else applyFilter(hit.type, hit.id);
+        }
+      });
+
+      document.addEventListener('click', e => {
+        if (!searchForm.contains(e.target)) closeSuggestions();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeSuggestions();
+      });
+
+      // Dynamic AI Chatbot Engine (queries actual nodes & edges)
+      function bindAiChips() {
+        document.querySelectorAll('.ai-command-chip').forEach(btn => {
+          btn.onclick = () => {
+            if (btn.dataset.aiAction === 'focus-movie') selectMovie(btn.dataset.aiTarget);
+            if (btn.dataset.aiAction === 'filter-person') applyFilter('person', btn.dataset.aiTarget);
+            if (btn.dataset.aiAction === 'filter-genre') applyFilter('genre', btn.dataset.aiTarget);
+          };
+        });
+      }
+      bindAiChips();
+
+      function buildAiResponse(query) {
+        const q = query.toLowerCase();
+        const personHits = nodes.filter(n => n.type === 'person' && (q.includes(n.label.toLowerCase()) || q.includes(n.id)));
+        const genreHits = nodes.filter(n => n.type === 'genre' && (q.includes(n.label.toLowerCase()) || q.includes(n.id)));
+        const movieHits = nodes.filter(n => n.type === 'movie' && (
+          q.includes(n.label.toLowerCase()) ||
+          q.includes(n.id) ||
+          (n.cast && n.cast.toLowerCase().split('·').some(actor => q.includes(actor.trim().toLowerCase())))
+        ));
+
+        if (personHits.length) {
+          const dir = personHits[0];
+          const dirMovies = nodes.filter(n => n.type === 'movie' && n.directorId === dir.id);
+          return {
+            reply: 'Đạo diễn <strong>' + dir.label + '</strong> hiện có ' + dirMovies.length + ' phim trong mạng lưới: ' + dirMovies.map(m => m.label + ' (' + m.rating.toFixed(1) + ')').join(', ') + '.',
+            chips: [
+              '<button type="button" data-ai-action="filter-person" data-ai-target="' + dir.id + '" class="ai-command-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-primary border border-dark-primary font-label text-label-sm">Bay tới ' + dir.label + '</button>',
+              '<button type="button" data-ai-action="focus-movie" data-ai-target="' + dirMovies[0].id + '" class="ai-command-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-primary border border-dark-outline-variant font-label text-label-sm">Mở ' + dirMovies[0].label + '</button>'
+            ].join('')
+          };
+        }
+
+        if (genreHits.length) {
+          const g = genreHits[0];
+          const gMovies = nodes.filter(n => n.type === 'movie' && n.genreIds.includes(g.id));
+          return {
+            reply: 'Thể loại <strong>' + g.label + '</strong> kết nối ' + gMovies.length + ' phim: ' + gMovies.map(m => m.label).join(', ') + '.',
+            chips: [
+              '<button type="button" data-ai-action="filter-genre" data-ai-target="' + g.id + '" class="ai-command-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-primary border border-dark-primary font-label text-label-sm">Lọc ' + g.label + '</button>',
+              '<button type="button" data-ai-action="focus-movie" data-ai-target="' + gMovies[0].id + '" class="ai-command-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-primary border border-dark-outline-variant font-label text-label-sm">Mở ' + gMovies[0].label + '</button>'
+            ].join('')
+          };
+        }
+
+        if (movieHits.length) {
+          const m = movieHits[0];
+          return {
+            reply: '<strong>' + m.label + '</strong> (' + m.year + ') do <strong>' + m.director + '</strong> đạo diễn, đạt điểm TMDB <strong>' + m.rating.toFixed(1) + '</strong>.',
+            chips: '<button type="button" data-ai-action="focus-movie" data-ai-target="' + m.id + '" class="ai-command-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-primary border border-dark-primary font-label text-label-sm">Mở ' + m.label + '</button>'
+          };
+        }
+
+        if (q.includes('yêu thích') || q.includes('đã lưu')) {
+          const favs = nodes.filter(n => n.type === 'movie' && n.favorite);
+          return {
+            reply: favs.length ? 'Bạn đang lưu ' + favs.length + ' phim yêu thích: ' + favs.map(m => m.label).join(', ') + '.' : 'Bạn chưa lưu phim yêu thích nào.',
+            chips: favs.slice(0, 2).map(m => '<button type="button" data-ai-action="focus-movie" data-ai-target="' + m.id + '" class="ai-command-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-primary border border-dark-primary font-label text-label-sm">Mở ' + m.label + '</button>').join('')
+          };
+        }
+
+        const topMovies = nodes.filter(n => n.type === 'movie').sort((a, b) => b.rating - a.rating).slice(0, 3);
+        return {
+          reply: 'Gợi ý 3 phim điểm TMDB cao nhất trong mạng lưới: ' + topMovies.map(m => m.label + ' (' + m.rating.toFixed(1) + ')').join(', ') + '. Bạn có thể hỏi theo tên phim, đạo diễn hoặc thể loại bất kỳ!',
+          chips: topMovies.slice(0, 2).map(m => '<button type="button" data-ai-action="focus-movie" data-ai-target="' + m.id + '" class="ai-command-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-primary border border-dark-primary font-label text-label-sm">Mở ' + m.label + '</button>').join('')
+        };
+      }
+
+      document.getElementById('ai-chat-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('ai-chat-input');
+        const text = input.value.trim();
+        if (!text) return;
+        const chatBox = document.getElementById('chat-messages');
+        chatBox.insertAdjacentHTML('beforeend',
+          '<div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-dark-on-surface-variant">BẠN</span>' +
+          '<div class="rounded-lg bg-dark-primary-container text-dark-on-surface p-gutter-md self-end max-w-[90%]"><p class="font-body text-body-md">' + text + '</p></div></div>'
+        );
+        input.value = '';
+
+        const res = buildAiResponse(text);
+        chatBox.insertAdjacentHTML('beforeend',
+          '<div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-dark-secondary">TRỢ LÝ CINEGRAPH AI</span>' +
+          '<article class="rounded-lg bg-dark-surface-container-high border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">' +
+          '<p class="font-body text-body-md text-dark-on-surface">' + res.reply + '</p>' +
+          '<footer class="flex flex-wrap gap-gutter-xs">' + res.chips + '</footer></article></div>'
+        );
+        bindAiChips();
+        chatBox.parentElement.scrollTop = chatBox.parentElement.scrollHeight;
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      renderAuthUI();
+      applyFilter('all', 'all');
+      selectMovie('inception');
+      render3D();
+    })();
+  </script>
+
+
+</body></html>
