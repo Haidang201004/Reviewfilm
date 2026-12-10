@@ -1,184 +1,245 @@
-# CLAUDE.md — Quản lý phim yêu thích (Movie Collection)
+# CLAUDE.md — Mạng Lưới Phim 3D (MovieVerse)
 
-File này là luật làm việc cho Claude Code trong repo. Đọc kỹ trước khi viết bất kỳ dòng code nào.
+> "Luật chơi" cho Claude Code trong dự án. Mọi thành viên trong nhóm (3–4 người) và Claude đều phải tuân theo.
 
 ## 1. Tổng quan dự án
 
-Ứng dụng web giúp người dùng lưu lại các bộ phim muốn xem và đã xem, chấm điểm, ghi cảm nhận, đánh dấu phim yêu thích và xem thống kê thói quen xem phim, kèm chatbot AI gợi ý nên xem phim gì tiếp theo.
+- **Đề tài:** Web khám phá và lưu phim yêu thích dưới dạng **mạng lưới 3D**: phim, thể loại và tác giả là các nút nối với nhau; người dùng tìm kiếm thì mạng lưới tự lọc, phóng to và làm nổi bật phần liên quan. Có **chatbot AI** gợi ý tác giả, thể loại hoặc tên phim.
+- **Ý tưởng gốc (từ giảng viên):**
+  1. Tạo một mạng lưới 3D các nút kết nối nhau.
+  2. Tìm theo thể loại thì hiển thị theo mạng lưới; tìm theo tác giả cũng vậy.
+  3. Chatbot AI gợi ý tác giả, thể loại phim hoặc tên phim.
+- **Từ "tác giả":** trong dự án này hiểu là **đạo diễn** (bắt buộc) và có thể mở rộng sang **biên kịch/diễn viên chính** (tùy chọn). Ghi rõ trong báo cáo.
+- **Ngôn ngữ giao diện:** Tiếng Việt.
+- **Repo:** 1 repo GitHub duy nhất của nhóm.
 
-Nhóm 3 người, nên ưu tiên **đơn giản, chạy được, có test** hơn là nhiều tính năng.
+### Mô hình đồ thị
 
-### Tính năng (MVP)
-1. Đăng ký / đăng nhập (email + mật khẩu)
-2. Quản lý phim (CRUD): tên phim, năm phát hành, thể loại (chọn nhiều), đạo diễn, thời lượng (phút), ảnh poster (URL), mô tả ngắn
-3. Trạng thái xem: **Muốn xem** hoặc **Đã xem**; khi đã xem thì nhập ngày xem, chấm điểm 1–5 sao và viết cảm nhận cá nhân
-4. Đánh dấu yêu thích (trái tim) và trang riêng cho phim yêu thích
-5. Danh sách phim: tìm theo tên, lọc theo thể loại và trạng thái, sắp xếp theo mới thêm, điểm cao nhất, năm phát hành
-6. Thống kê: tổng số phim đã xem, số phim muốn xem, điểm trung bình, thể loại xem nhiều nhất, số phim đã xem theo từng tháng
-7. Chatbot AI: gợi ý nên xem phim nào trong danh sách "Muốn xem" dựa trên những phim người dùng chấm điểm cao, trả lời câu hỏi về bộ sưu tập ("Tôi đã xem bao nhiêu phim hành động?"), gợi ý phim tương tự một phim đã thích
+| Loại nút | Màu/kích thước (theo `DESIGN.md`) | Ví dụ |
+|---|---|---|
+| **Movie** | Nhỏ, màu theo điểm đánh giá | *Inception* |
+| **Genre** | Lớn vừa, mỗi thể loại một màu | Khoa học viễn tưởng |
+| **Person** (đạo diễn) | Lớn, màu nhấn | Christopher Nolan |
 
-Ngoài phạm vi (không làm nếu chưa được yêu cầu): lấy dữ liệu phim tự động từ API bên ngoài (TMDB...), xem trailer, chia sẻ danh sách với người khác, bình luận giữa các người dùng, ứng dụng mobile.
+| Loại cạnh | Ý nghĩa |
+|---|---|
+| Movie — Genre | Phim thuộc thể loại |
+| Movie — Person | Phim do người này đạo diễn |
+| Movie — Movie (tùy chọn) | Phim tương tự (dữ liệu "similar" của TMDB) |
+
+### Chức năng chính
+
+| # | Module | Mô tả |
+|---|--------|-------|
+| 1 | **Mạng lưới 3D** | Xoay, zoom, kéo thả; nhấp nút để xem chi tiết; hover hiện tên |
+| 2 | **Tìm theo thể loại** | Chọn thể loại → mạng lưới lọc, camera bay tới cụm đó, nút liên quan sáng lên, phần còn lại mờ |
+| 3 | **Tìm theo tác giả** | Gõ tên đạo diễn → camera bay tới nút đó, hiện toàn bộ phim và thể loại kết nối |
+| 4 | Tìm theo tên phim | Ô tìm kiếm chung, gợi ý khi gõ |
+| 5 | Chi tiết phim | Poster, tóm tắt, diễn viên, trailer, điểm TMDB (panel bên cạnh mạng lưới) |
+| 6 | **Yêu thích** | Lưu phim, chấm điểm, ghi chú, trạng thái *Muốn xem/Đang xem/Đã xem*; phim yêu thích được tô nổi bật trong mạng lưới |
+| 7 | Chế độ danh sách (2D) | Cùng dữ liệu hiển thị dạng lưới poster — cho mobile yếu và người dùng không xem được 3D |
+| 8 | **Chatbot AI** | Gợi ý tác giả, thể loại hoặc tên phim; có thể **điều khiển mạng lưới** (xem mục 8) |
+| 9 | Auth | Đăng ký/đăng nhập để lưu danh sách riêng (mạng lưới khám phá xem được khi chưa đăng nhập) |
 
 ## 2. Tech stack
 
-| Phần | Công nghệ |
-|---|---|
-| Framework | Next.js 14 (App Router) + TypeScript |
-| UI | Tailwind CSS, theo design system trong `DESIGN.md` |
-| Database | SQLite + Prisma ORM |
-| Auth | NextAuth (Credentials provider), mật khẩu hash bằng bcrypt |
-| Validation | Zod |
-| Biểu đồ thống kê | Recharts |
-| Chatbot | Google Gemini API qua SDK `@google/genai` (gọi từ server, không bao giờ từ client) |
-| Unit/API test | Vitest |
-| E2E test | Playwright |
-| CI | GitHub Actions |
+- **Framework:** Next.js (App Router) + TypeScript (strict)
+- **Đồ họa 3D:** Three.js; ưu tiên **`react-force-graph-3d`** (đồ thị lực 3D dựng sẵn, nhanh để ra demo). Phương án thay thế nếu cần tùy biến sâu: `@react-three/fiber` + `d3-force-3d`. **Tra docs qua Context7 trước khi dùng.**
+- **Styling:** Tailwind CSS, dựa trên design system (mục 6)
+- **Database:** PostgreSQL + Prisma (dev có thể dùng SQLite)
+- **Dữ liệu phim:** TMDB API (genres, đạo diễn qua credits, similar) — khóa ở server; hiển thị attribution TMDB
+- **Auth:** Auth.js hoặc Better Auth
+- **Chatbot:** AI SDK (`ai`) gọi Claude qua AI Gateway, stream + tool calling
+- **Test:** Vitest, React Testing Library, Playwright
+- **Deploy:** Vercel
 
-Không thêm thư viện mới khi chưa hỏi. Nếu cần, giải thích lý do trước.
+> Không đoán API từ trí nhớ: tra Context7 cho Next.js, Prisma, AI SDK, Three.js/force-graph, TMDB.
 
 ## 3. Cấu trúc thư mục
 
 ```
-src/
-  app/
-    (auth)/login, register     # đăng nhập, đăng ký
-    movies/                    # danh sách phim (trang chủ sau khi đăng nhập)
-    movies/new                 # thêm phim
-    movies/[id]                # chi tiết phim
-    movies/[id]/edit           # sửa phim
-    favorites/                 # phim yêu thích
-    stats/                     # thống kê
-    api/
-      movies/route.ts          # GET (tìm, lọc, sắp xếp), POST
-      movies/[id]/route.ts     # GET, PUT, PATCH (yêu thích, trạng thái), DELETE
-      genres/route.ts          # GET danh sách thể loại
-      stats/route.ts           # GET số liệu thống kê
-      chat/route.ts            # chatbot
-  components/
-    ui/                        # Button, Input, Card, Chip, Badge... theo DESIGN.md
-    movie/                     # MovieCard, MovieForm, MovieFilters, StarRating
-    stats/                     # StatCard, các biểu đồ
-    chat/                      # ChatWidget
-  lib/
-    db.ts                      # Prisma client
-    auth.ts
-    validators.ts              # Zod schemas
-    stats.ts                   # hàm tính thống kê (thuần, không gọi database)
-    chat.ts                    # logic gọi Gemini API
-prisma/
-  schema.prisma
-  seed.ts                      # 8 thể loại + ~12 phim mẫu (cả muốn xem và đã xem)
-tests/
-  unit/
-  api/
-  e2e/
+.
+├── CLAUDE.md
+├── DESIGN.md                  # Design system xuất từ Stitch
+├── .claude/skills/
+├── .mcp.json
+├── prisma/
+│   ├── schema.prisma          # Movie, Genre, Person, MovieGenre, MovieCredit, Favorite, User
+│   └── seed.ts                # Nạp ~300–500 phim mẫu từ TMDB
+├── src/
+│   ├── app/
+│   │   ├── (public)/          # Trang chủ + mạng lưới khám phá
+│   │   ├── (app)/             # Danh sách cá nhân, thống kê
+│   │   └── api/
+│   │       ├── graph/route.ts # Trả dữ liệu {nodes, links} đã lọc
+│   │       ├── movies/        # Proxy TMDB
+│   │       ├── favorites/
+│   │       └── chat/route.ts  # Chatbot
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── graph/             # MovieGraph3D, GraphControls, NodePanel
+│   │   ├── movie/
+│   │   └── chatbot/
+│   └── lib/
+│       ├── graph/             # buildGraph(), filterGraph(), focusNode() — logic thuần, dễ test
+│       ├── tmdb.ts
+│       └── schemas.ts         # Zod
+├── tests/{unit,e2e}/
+└── docs/
 ```
 
-## 4. Mô hình dữ liệu
+## 4. Quy trình & phương pháp phát triển
 
-- `User`: id, email, passwordHash, name, createdAt
-- `Genre`: id, name (Hành động, Hài, Tình cảm, Kinh dị, Khoa học viễn tưởng, Hoạt hình, Tâm lý, Phiêu lưu)
-- `Movie`: id, userId, title, year, director (tùy chọn), runtime (tùy chọn, phút), posterUrl (tùy chọn), description (tùy chọn), status (`WANT_TO_WATCH` | `WATCHED`), rating (1–5, tùy chọn), review (tùy chọn), watchedAt (tùy chọn), isFavorite (mặc định false), createdAt, updatedAt
-- `MovieGenre`: movieId, genreId (bảng nối nhiều-nhiều)
+### 4.1. Git làm việc nhóm
+- `main` luôn chạy được, **không push trực tiếp**.
+- Nhánh: `feat/<module>-<mô-tả>`, `fix/...`, `docs/...`; commit theo Conventional Commits.
+- Mỗi PR có **ít nhất 1 người khác review**.
+- Phân công module ở `docs/phan-cong.md`.
 
-Quy tắc:
-- Người dùng chỉ được xem / sửa / xóa phim của chính mình.
-- Mỗi phim có ít nhất 1 thể loại.
-- `rating`, `review`, `watchedAt` chỉ được có khi status là `WATCHED`; chuyển về `WANT_TO_WATCH` thì xóa ba trường này.
-- `year` từ 1888 đến năm hiện tại + 5; `watchedAt` không được ở tương lai.
-- Một người dùng không thêm trùng phim (cùng tên, không phân biệt hoa thường, và cùng năm) → trả 409.
-- Không có poster thì hiển thị ảnh mặc định, không để khung trống.
+### 4.2. Quy trình cho mỗi tính năng
+1. Nêu yêu cầu, đầu vào/ra, trường hợp biên.
+2. Kế hoạch ngắn (3–7 bước) nếu sửa nhiều file.
+3. **Viết test trước** (Red → Green → Refactor).
+4. Code tối thiểu cho test pass.
+5. Chạy lint + typecheck + test + build.
+6. Tự review diff rồi mở PR.
 
-## 5. Phương pháp phát triển
+### 4.3. Quy tắc code
+- TypeScript strict, **cấm `any`** (nếu bắt buộc phải ghi lý do).
+- Ưu tiên Server Component; **component 3D bắt buộc là Client Component** và nạp bằng `next/dynamic` với `ssr: false` (Three.js cần trình duyệt).
+- **Tách logic đồ thị khỏi render 3D:** `buildGraph/filterGraph/focusNode` là hàm thuần trong `src/lib/graph/` để test được bằng Vitest mà không cần WebGL.
+- Validate mọi input bằng **Zod**.
+- Gọi TMDB **chỉ từ server**; dữ liệu đưa vào DB trước, mạng lưới đọc từ DB để nhanh và ổn định.
+- Có đủ trạng thái loading, rỗng, lỗi; thông báo tiếng Việt thân thiện.
 
-### Quy trình cho mỗi tính năng
-1. **Hỏi lại** nếu yêu cầu chưa rõ, không tự đoán.
-2. **Lập kế hoạch ngắn** (3–6 bước), chờ xác nhận rồi mới code.
-3. **Viết test trước** (TDD) cho logic và API.
-4. **Code từng bước nhỏ**, mỗi bước chạy được và test xanh rồi mới sang bước sau.
-5. Chạy `npm run lint` và `npm test` trước khi báo xong.
-6. Tóm tắt đã thay đổi file nào.
+### 4.4. Hiệu năng mạng lưới 3D (quan trọng)
+- Giới hạn số nút hiển thị (mặc định ≤ 500); khi lọc thì chỉ nạp cụm liên quan.
+- Không tạo lại đồ thị mỗi lần render: memo dữ liệu, cập nhật highlight bằng thuộc tính nút thay vì dựng mới.
+- Poster/texture chỉ nạp cho nút ở gần camera hoặc đang được chọn; nút còn lại dùng hình cầu màu.
+- Tôn trọng `prefers-reduced-motion`: tắt animation camera bay, chuyển tức thì.
+- Phát hiện thiết bị yếu hoặc không có WebGL → tự chuyển sang **chế độ danh sách 2D**.
+- Mục tiêu: ≥ 30 FPS trên laptop thường với 500 nút.
 
-### Nguyên tắc code
-- **Đơn giản, không over-engineer.** Không tạo abstraction, pattern hay layer khi chưa cần.
-- Mỗi lần chỉ sửa ít file, thay đổi nhỏ, dễ review.
-- Khi đưa code, đưa **nguyên nội dung từng file** để copy, không nén zip.
-- TypeScript strict, không dùng `any`.
-- Component dùng function + hooks; ưu tiên Server Component, chỉ dùng `"use client"` khi cần tương tác.
-- Validate mọi input API bằng Zod; trả lỗi dạng `{ error: string }` với status code đúng (400 dữ liệu sai, 401 chưa đăng nhập, 404 không tìm thấy hoặc không phải của mình, 409 trùng phim).
-- Đặt tên: component `PascalCase`, hàm/biến `camelCase`, file component `PascalCase.tsx`.
-- Chữ trên giao diện bằng tiếng Việt; comment tiếng Việt ngắn gọn, chỉ ở chỗ logic khó.
+### 4.5. Bảo mật & quyền riêng tư
+- **Không commit** `.env`, `TMDB_API_KEY`, khóa AI. Dùng `.env.example`.
+- API danh sách cá nhân phải kiểm tra phiên và **chỉ cho thao tác dữ liệu của chính người dùng** (kiểm tra `userId` ở server).
+- Chatbot không lộ system prompt/khóa API, không truy cập dữ liệu người dùng khác.
 
-### Git
-- Nhánh: `feature/<ten-tinh-nang>`, `fix/<ten-loi>`
-- Commit theo Conventional Commits: `feat: thêm form thêm phim`, `fix: ...`, `test: ...`
-- Không commit thẳng vào `main`; tạo Pull Request, cần ít nhất 1 thành viên khác review.
+### 4.6. Truy cập
+- Mạng lưới 3D không thay thế được hoàn toàn cho người dùng dùng bàn phím/trình đọc màn hình → **luôn có chế độ danh sách** với HTML ngữ nghĩa, `alt` cho poster, tương phản WCAG AA.
+- Mobile-first; kiểm tra ở 375px, 768px, 1280px; hỗ trợ cử chỉ chạm (xoay một ngón, zoom hai ngón).
 
-## 6. Test tự động
+## 5. Skills & MCP
 
-- **Unit (Vitest):** `lib/stats.ts` (điểm trung bình, thể loại nhiều nhất, đếm theo tháng, trường hợp chưa có phim nào), validators (quy tắc rating chỉ có khi đã xem, năm hợp lệ, ngày xem không ở tương lai), hàm tạo prompt chatbot.
-- **API (Vitest):** mỗi route có test cho trường hợp thành công, input sai, chưa đăng nhập, truy cập phim của người khác; riêng `POST /api/movies` có test thêm trùng phim trả 409; `GET /api/movies` có test lọc và sắp xếp.
-- **E2E (Playwright):** đăng ký → đăng nhập → thêm phim "Muốn xem" → chuyển sang "Đã xem" và chấm 5 sao → đánh dấu yêu thích → lọc theo thể loại → xem trang thống kê → hỏi chatbot.
-- Test chatbot phải **mock Gemini API** (mock module `lib/chat.ts`), không gọi API thật trong test và trong CI.
-- Dùng database test riêng (`test.db`), reset trước mỗi lượt chạy.
-- CI (GitHub Actions) chạy lint + unit + API + E2E mỗi khi push hoặc mở PR.
+### 5.1. Skills (`.claude/skills/`)
 
-Lệnh:
-```
-npm run dev        # chạy local
-npm test           # Vitest
-npm run test:e2e   # Playwright
+| Skill | Mục đích |
+|-------|----------|
+| `tdd-workflow` | Phát triển Red-Green-Refactor |
+| `new-page` | Tạo trang mới đúng cấu trúc App Router + metadata |
+| `new-component` | Tạo component theo token design system + test |
+| `graph-feature` | Thêm tính năng cho mạng lưới: viết hàm thuần trước + test, rồi mới nối vào component 3D |
+| `tmdb-endpoint` | Thêm endpoint proxy/seed TMDB có validate, cache, xử lý lỗi |
+| `chatbot-tool` | Thêm tool cho chatbot (schema Zod + test) |
+| `code-review` | Tự review diff trước khi mở PR |
+
+### 5.2. MCP (`.mcp.json`)
+
+| MCP | Dùng để |
+|-----|---------|
+| **Context7** | Tra docs Next.js, Prisma, AI SDK, Three.js/react-force-graph, TMDB. **Bắt buộc trước khi viết code dùng thư viện.** |
+| **Stitch** | Sinh/quản lý giao diện và design system |
+| **GitHub** | Issue, PR, review |
+| **Playwright** | Mở trình duyệt thật kiểm tra UI và chạy e2e |
+
+## 6. Design system (theo Stitch)
+
+- Nguồn duy nhất: project **Stitch** của nhóm, xuất ra `DESIGN.md`.
+- **Mọi UI dùng token trong `DESIGN.md`** (màu, font, bo góc, khoảng cách, bóng). Không tự chế giá trị ngoài token.
+- Token ánh xạ vào Tailwind/CSS variables; **bảng màu của nút 3D (Movie/Genre/Person, mờ/sáng) cũng lấy từ token**, không hardcode trong code Three.js.
+- Phong cách gợi ý: **dark mode mặc định**, nền không gian tối, nút phát sáng nhẹ, chữ dễ đọc, hỗ trợ tiếng Việt có dấu.
+- Màn hình cần thiết kế trên Stitch: trang mạng lưới (toàn màn hình + thanh tìm kiếm + panel chi tiết), chế độ danh sách, chi tiết phim, danh sách cá nhân, widget chatbot, đăng nhập.
+- Component cốt lõi: `MovieGraph3D`, `GraphControls`, `NodePanel`, `SearchBar` (thể loại/tác giả/tên phim), `MovieCard`, `FavoriteButton`, `RatingStars`, `ChatWidget`.
+
+## 7. Kiểm thử tự động
+
+| Loại | Công cụ | Phạm vi |
+|------|---------|---------|
+| Unit | Vitest | `buildGraph` (đúng số nút/cạnh), `filterGraph` theo thể loại/tác giả, `focusNode`, schema Zod, map dữ liệu TMDB, tool chatbot |
+| Component | Vitest + Testing Library | `SearchBar`, `NodePanel`, `FavoriteButton`, `MovieCard`, chế độ danh sách (mock component 3D) |
+| E2E | Playwright | Mở mạng lưới → chọn thể loại → nút liên quan sáng/phần còn lại mờ → tìm đạo diễn → camera focus → thêm yêu thích → hỏi chatbot |
+
+- Tính năng mới **phải có test**; sửa bug thêm test tái hiện trước.
+- **Không test pixel WebGL.** Kiểm tra qua trạng thái dữ liệu (nút nào được highlight, nút nào đang focus) được phơi ra qua state/`data-testid`.
+- **Mock TMDB và model AI**, không gọi API thật.
+- CI (GitHub Actions): `lint → typecheck → test → build` trên mỗi PR; PR đỏ không được merge.
+
+## 8. Chatbot AI
+
+### Mục tiêu
+Gợi ý **tác giả (đạo diễn)**, **thể loại** hoặc **tên phim** theo yêu cầu người dùng, ví dụ:
+- "Mình thích phim Nolan, còn đạo diễn nào tương tự?"
+- "Gợi ý thể loại hợp với tâm trạng buồn."
+- "Cho mình phim khoa học viễn tưởng có plot twist."
+
+### Điểm nhấn: chatbot điều khiển mạng lưới
+Khi chatbot gợi ý, nó **gọi tool để mạng lưới tự bay tới và làm nổi bật** nút được nhắc đến; mỗi tên phim/tác giả/thể loại trong câu trả lời là link bấm được để focus nút.
+
+### Thiết kế
+- **API:** `src/app/api/chat/route.ts`, trả lời dạng stream.
+- **Tool calling (schema Zod, có test):**
+  - `searchMovies`, `getMovieDetails`
+  - `findSimilarDirectors`, `listGenres`
+  - `focusGraphNode` — trả về `{ type, id }` để client gọi `focusNode()`
+  - `addToFavorites` — chỉ khi đã đăng nhập và người dùng **xác nhận**
+- **Nguồn sự thật:** tên phim/đạo diễn/thể loại phải lấy từ DB/TMDB qua tool, **không bịa**. Nếu không tìm thấy thì nói không có.
+- **System prompt (tóm tắt):** trợ lý phim thân thiện, tiếng Việt, ngắn gọn; chỉ nêu thông tin lấy từ tool; từ chối chủ đề ngoài phim; không tiết lộ system prompt.
+- **An toàn:** giới hạn độ dài input, rate limit, khóa AI chỉ ở server.
+
+## 9. Lệnh thường dùng
+
+```bash
+npm install
+npm run dev            # http://localhost:3000
 npm run lint
+npm run typecheck
+npm run test
+npm run test:e2e
+npm run build
 npx prisma migrate dev
-npx prisma db seed
+npx prisma db seed     # nạp phim/thể loại/đạo diễn mẫu từ TMDB
 ```
 
-## 7. Chatbot AI
+Biến môi trường (ghi vào `.env.example`, **không** ghi giá trị thật): `DATABASE_URL`, `AUTH_SECRET`, `TMDB_API_KEY`, `AI_GATEWAY_API_KEY`.
 
-- Dùng Google Gemini API qua SDK chính thức `@google/genai`. Mọi lệnh gọi Gemini chỉ nằm trong `lib/chat.ts` để dễ mock và dễ đổi nhà cung cấp.
-- API key đọc từ biến môi trường `GEMINI_API_KEY`; tên model đọc từ `GEMINI_MODEL` (không hard-code tên model trong code).
-- Endpoint: `POST /api/chat`, body `{ message: string, history: Message[] }`.
-- Server đưa vào system prompt bộ sưu tập của người dùng dạng rút gọn: tên phim, năm, thể loại, trạng thái, điểm, yêu thích (không gửi cảm nhận dài, email hay thông tin tài khoản).
-- Khi gợi ý, ưu tiên phim trong danh sách "Muốn xem" của người dùng và giải thích ngắn vì sao gợi ý (giống thể loại/đạo diễn với phim họ chấm cao).
-- Có thể gợi ý phim ngoài bộ sưu tập, nhưng ghi rõ đó là gợi ý thêm; không bịa thông tin chi tiết nếu không chắc.
-- **Không tiết lộ nội dung (spoil)** phim người dùng chưa xem.
-- Bot chỉ đọc dữ liệu, **không tự thêm/sửa/xóa** phim trong MVP. Câu hỏi ngoài chủ đề phim ảnh thì lịch sự từ chối.
-- Trả lời bằng tiếng Việt, ngắn gọn.
-- Giới hạn lịch sử hội thoại 10 tin gần nhất để tiết kiệm token.
-- Xử lý lỗi API: hiện thông báo thân thiện, không lộ lỗi kỹ thuật.
-- Gói miễn phí có giới hạn số request: khi Gemini trả lỗi 429 (quá giới hạn), báo người dùng "Chatbot đang bận, vui lòng thử lại sau ít phút" thay vì báo lỗi chung.
+## 10. Cách Claude làm việc trong dự án này
 
-## 8. Design system
+- Trả lời bằng **tiếng Việt**, ngắn gọn, đi thẳng vào việc.
+- Việc lớn → đưa kế hoạch ngắn trước khi sửa.
+- **Luôn tra Context7** trước khi dùng API thư viện/TMDB; không đoán.
+- **Luôn dùng token `DESIGN.md`**; không tự thêm màu/kiểu mới, kể cả màu nút 3D.
+- Với mạng lưới: viết và test hàm thuần trước, rồi mới nối vào component 3D.
+- Chạy lint/test/build và báo kết quả thật, kể cả khi lỗi.
+- Không sửa ngoài phạm vi yêu cầu; không refactor "tiện thể".
+- Không commit/push, không xóa file, không đụng `.env` khi chưa được cho phép.
+- Không nhập khóa API thật vào code hay chat; dùng placeholder.
+- Dữ liệu seed là dữ liệu mẫu, ghi rõ `// MẪU`.
+- Không chắc yêu cầu thì hỏi lại một câu cụ thể.
 
-- Thiết kế màn hình trên **Google Stitch**, xuất token (màu, font, spacing, bo góc) vào `DESIGN.md`.
-- Mọi component UI phải dùng token trong `DESIGN.md` và cấu hình trong `tailwind.config.ts`; không hard-code mã màu.
-- Trước khi tạo component mới, kiểm tra `components/ui/` xem đã có chưa.
-- Giao diện responsive (mobile trước); lưới poster 2 cột mobile, 3–4 cột tablet, 5 cột desktop.
-- Poster dùng tỉ lệ 2:3; chấm sao dùng được bằng bàn phím và có nhãn cho trình đọc màn hình.
+## 11. Lộ trình gợi ý
 
-## 9. Skills và MCP
+1. **Tuần 1:** Seed dữ liệu TMDB → DB; `buildGraph` + test; mạng lưới 3D hiển thị được; design system trên Stitch.
+2. **Tuần 2:** Tìm theo thể loại/tác giả (lọc + camera focus); chi tiết phim; chế độ danh sách 2D.
+3. **Tuần 3:** Auth + yêu thích; chatbot gợi ý (chưa điều khiển mạng lưới).
+4. **Tuần 4:** Chatbot điều khiển mạng lưới; e2e; tối ưu hiệu năng; hoàn thiện báo cáo và demo.
 
-**Skills** (trong `.claude/skills/`):
-- `api-route`: tạo API route kèm Zod schema và file test
-- `ui-component`: tạo component theo `DESIGN.md`
-- `e2e-test`: viết test Playwright cho một luồng người dùng
+## 12. Definition of Done
 
-**MCP servers** (trong `.mcp.json`):
-- Stitch: lấy thiết kế và token
-- GitHub: tạo issue, Pull Request
-- Playwright: chạy và kiểm tra giao diện
-- SQLite: đọc database khi debug
-
-## 10. Bảo mật
-
-- API key (`GEMINI_API_KEY`, `NEXTAUTH_SECRET`) để trong `.env.local`, có `.env.example` chỉ chứa tên biến; **không bao giờ commit `.env`**.
-- Không log mật khẩu, token hay API key.
-- Mọi API (trừ đăng ký/đăng nhập) phải kiểm tra session.
-- Poster chỉ nhận URL bắt đầu bằng `https://`.
-
-## 11. Không được làm
-
-- Không xóa hay sửa test để test "xanh".
-- Không tự ý đổi cấu trúc thư mục hoặc schema database khi chưa hỏi.
-- Không chạy lệnh xóa dữ liệu (`prisma migrate reset`, `rm -rf`) khi chưa được đồng ý.
-- Không thêm tính năng ngoài phạm vi MVP.
+- [ ] Đúng yêu cầu của đề và ý tưởng giảng viên, demo được
+- [ ] UI theo `DESIGN.md`, responsive, có trạng thái loading/rỗng/lỗi
+- [ ] Mạng lưới đạt hiệu năng mục tiêu; có chế độ danh sách thay thế
+- [ ] Có test và test pass
+- [ ] `lint`, `typecheck`, `build` pass
+- [ ] Không có secret trong code; dữ liệu người dùng được kiểm quyền ở server
+- [ ] Được 1 thành viên khác review và merge qua PR
+- [ ] Cập nhật `README`/`docs` nếu đổi cách chạy hoặc cấu trúc
